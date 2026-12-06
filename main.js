@@ -42,3 +42,12 @@ nav.addEventListener("click", (e) => {
     onScroll();
   }
 });
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && nav.classList.contains("open")) {
+    nav.classList.remove("open");
+    btn.setAttribute("aria-expanded", "false");
+    btn.focus();
+    onScroll();
+  }
+});
