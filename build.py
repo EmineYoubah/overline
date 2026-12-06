@@ -40,6 +40,9 @@ T = {
         "btn_mail": "Écrire un email", "btn_wa": "Écrire sur WhatsApp",
         "c_mail": "Email", "c_phone": "Téléphone", "c_wa": "WhatsApp", "c_loc": "Localisation",
         "foot": "Tous droits réservés.", "top": "Haut de page",
+        "br_title": "Téléchargez notre brochure",
+        "br_p": "Nos métiers, notre approche et nos coordonnées, en deux pages.",
+        "br_btn": "Télécharger la brochure (PDF)", "br_alt": "Aussi disponible en :",
         "font": "",
     },
     "en": {
@@ -73,6 +76,9 @@ T = {
         "btn_mail": "Send an email", "btn_wa": "Message on WhatsApp",
         "c_mail": "Email", "c_phone": "Phone", "c_wa": "WhatsApp", "c_loc": "Location",
         "foot": "All rights reserved.", "top": "Back to top",
+        "br_title": "Download our brochure",
+        "br_p": "Our services, our approach and our contact details, in two pages.",
+        "br_btn": "Download the brochure (PDF)", "br_alt": "Also available in:",
         "font": "",
     },
     "ar": {
@@ -106,11 +112,15 @@ T = {
         "btn_mail": "راسلونا عبر البريد", "btn_wa": "راسلونا عبر واتساب",
         "c_mail": "البريد الإلكتروني", "c_phone": "الهاتف", "c_wa": "واتساب", "c_loc": "الموقع",
         "foot": "جميع الحقوق محفوظة.", "top": "أعلى الصفحة",
+        "br_title": "حمّل كتيّبنا",
+        "br_p": "تخصصاتنا ومنهجنا وبيانات الاتصال بنا، في صفحتين.",
+        "br_btn": "تحميل الكتيّب (PDF)", "br_alt": "متوفر أيضًا بـ:",
         "font": "&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700",
     },
 }
 
 LANG_NAMES = {"fr": "FR", "en": "EN", "ar": "عربي"}
+LANG_FULL = {"fr": "Français", "en": "English", "ar": "العربية"}
 
 SPRITE = """  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
     <defs>
@@ -122,6 +132,7 @@ SPRITE = """  <svg width="0" height="0" style="position:absolute" aria-hidden="t
       <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></symbol>
       <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="3 7 12 13 21 7"/></symbol>
       <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v3h16v-3"/></symbol>
       <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6 7-11a7 7 0 10-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
       <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 10c0 3 2 5 5 5l1-1.5-2-1-1 .5c-.8-.4-1.4-1-1.8-1.8l.5-1-1-2z"/></symbol>
     </defs>
@@ -302,6 +313,19 @@ TEMPLATE = """<!DOCTYPE html>
       </div>
     </section>
 
+    <section class="section brochure" id="brochure">
+      <div class="wrap brochure-in">
+        <div>
+          <h2 class="section-title">@@br_title@@</h2>
+          <p>@@br_p@@</p>
+        </div>
+        <div class="br-actions">
+          <a class="btn btn-ink" href="/brochure/Overline-brochure-@@code@@.pdf" download type="application/pdf"><svg class="br-ico" aria-hidden="true"><use href="#i-download"/></svg>@@br_btn@@</a>
+          <p class="br-alt">@@br_alt@@ @@br_others@@</p>
+        </div>
+      </div>
+    </section>
+
     <section class="section contact" id="contact">
       <div class="wrap contact-in">
         <h2 class="section-title">@@contact_title@@</h2>
@@ -350,6 +374,10 @@ def render(code):
     values.update(
         code=code, url=SITE + PATHS[code], path=PATHS[code],
         alternates="\n".join(alts), og_alt=og_alt, langs=langs, sprite=SPRITE,
+        br_others=" ".join(
+            f'<a href="/brochure/Overline-brochure-{c}.pdf" download type="application/pdf" hreflang="{c}" lang="{c}">{LANG_FULL[c]}</a>'
+            for c in T if c != code
+        ),
     )
     out = TEMPLATE
     for k, v in values.items():
