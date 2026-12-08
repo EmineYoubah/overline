@@ -67,6 +67,22 @@ p { margin: 0; }
 [dir=rtl] .approach p { line-height: 1.75; }
 .approach .ico { width: 10mm; height: 10mm; border-radius: 2.4mm; }
 .approach .ico svg { width: 5mm; height: 5mm; }
+.products { border-top: 0.45mm solid #0a1f2e; }
+.product { display: grid; grid-template-columns: 14mm 1fr; gap: 6mm; padding: 6mm 0; border-bottom: 0.25mm solid #c6d1d9; }
+.product .ico { width: 14mm; height: 14mm; border-radius: 3.2mm; }
+.product .ico svg { width: 7mm; height: 7mm; }
+.product h3 { font-size: 14pt; line-height: 1.25; text-align: start; }
+.product small { display: block; color: #0e5e8c; font-weight: 600; font-size: 9.5pt; margin-bottom: 1mm; }
+.product p { color: #3d5262; font-size: 10pt; }
+.services { padding-top: 22mm; }
+.services h2 { font-size: 20pt; margin-bottom: 7mm; }
+.services .about { font-size: 11.5pt; margin-bottom: 15mm; }
+.services .poles { margin-bottom: 15mm; }
+.services .pole { padding: 7mm 0; }
+.services .pole h3 { font-size: 13.5pt; }
+.services .pole p { font-size: 10.2pt; }
+.services .approach h3 { font-size: 11.4pt; }
+.services .approach p { font-size: 9.8pt; }
 .contact { position: absolute; inset-inline: 0; bottom: 0; background: #0a1f2e; color: #e8eef2; padding: 6.5mm 20mm 7mm; }
 .contact h2 { color: #fff; font-size: 13.5pt; margin-bottom: 3mm; }
 .contact .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2.4mm 8mm; }
@@ -119,7 +135,7 @@ def page(code):
     <div class="site">overline.site</div>
   </div>
 </section>
-<section class="page inside">
+<section class="page inside services">
   <h2>{t['about_title']}</h2>
   <p class="about">{t['about_p']}</p>
   <h2>{t['poles_title']}</h2>
@@ -133,6 +149,13 @@ def page(code):
     <div>{ico('layers')}<h3>{t['a1_t']}</h3><p>{t['a1_d']}</p></div>
     <div>{ico('shield')}<h3>{t['a2_t']}</h3><p>{t['a2_d']}</p></div>
     <div>{ico('target')}<h3>{t['a3_t']}</h3><p>{t['a3_d']}</p></div>
+  </div>
+</section>
+<section class="page inside">
+  <h2>{t['pr_title']}</h2>
+  <p class="about">{t['pr_intro']}</p>
+  <div class="products">
+{products(t)}
   </div>
   <div class="contact">
     <h2>{t['contact_title']}</h2>
@@ -148,6 +171,23 @@ def page(code):
 </body>
 </html>
 """
+
+
+PRODUCTS = [
+    ("i-car", "Mechwar", "mw"),
+    ("i-qr", "SMART-ORDER", "so"),
+    ("i-milk", "LEMRAH", "le"),
+    ("i-printer", "IMPRI-COMPT", "ic"),
+    ("i-sparkle", "BEIT-NADHIF", "bn"),
+]
+
+
+def products(t):
+    return "\n".join(
+        f'    <div class="product"><span class="ico"><svg viewBox="0 0 24 24"><use href="#{icon}"/></svg></span>'
+        f'<div><h3><bdi dir="ltr">{name}</bdi></h3><small>{t[key + "_k"]}</small><p>{t[key + "_d"]}</p></div></div>'
+        for icon, name, key in PRODUCTS
+    )
 
 
 def find_browser():

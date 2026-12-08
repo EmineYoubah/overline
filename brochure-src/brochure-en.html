@@ -53,6 +53,22 @@ p { margin: 0; }
 [dir=rtl] .approach p { line-height: 1.75; }
 .approach .ico { width: 10mm; height: 10mm; border-radius: 2.4mm; }
 .approach .ico svg { width: 5mm; height: 5mm; }
+.products { border-top: 0.45mm solid #0a1f2e; }
+.product { display: grid; grid-template-columns: 14mm 1fr; gap: 6mm; padding: 6mm 0; border-bottom: 0.25mm solid #c6d1d9; }
+.product .ico { width: 14mm; height: 14mm; border-radius: 3.2mm; }
+.product .ico svg { width: 7mm; height: 7mm; }
+.product h3 { font-size: 14pt; line-height: 1.25; text-align: start; }
+.product small { display: block; color: #0e5e8c; font-weight: 600; font-size: 9.5pt; margin-bottom: 1mm; }
+.product p { color: #3d5262; font-size: 10pt; }
+.services { padding-top: 22mm; }
+.services h2 { font-size: 20pt; margin-bottom: 7mm; }
+.services .about { font-size: 11.5pt; margin-bottom: 15mm; }
+.services .poles { margin-bottom: 15mm; }
+.services .pole { padding: 7mm 0; }
+.services .pole h3 { font-size: 13.5pt; }
+.services .pole p { font-size: 10.2pt; }
+.services .approach h3 { font-size: 11.4pt; }
+.services .approach p { font-size: 9.8pt; }
 .contact { position: absolute; inset-inline: 0; bottom: 0; background: #0a1f2e; color: #e8eef2; padding: 6.5mm 20mm 7mm; }
 .contact h2 { color: #fff; font-size: 13.5pt; margin-bottom: 3mm; }
 .contact .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2.4mm 8mm; }
@@ -76,6 +92,11 @@ p { margin: 0; }
       <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="3 7 12 13 21 7"/></symbol>
       <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></symbol>
       <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v3h16v-3"/></symbol>
+      <symbol id="i-car" viewBox="0 0 24 24"><path d="M3 13l2-5.5A2 2 0 016.900 6h10.2a2 2 0 011.9 1.500L21 13v5h-3v-2H6v2H3z"/><path d="M3 13h18"/></symbol>
+      <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM21 14v.01M14 21h.01M18 21h3v-3"/></symbol>
+      <symbol id="i-milk" viewBox="0 0 24 24"><path d="M9 2h6v3l2 4v11a2 2 0 01-2 2H9a2 2 0 01-2-2V9l2-4z"/><path d="M9 5h6M7 13h10"/></symbol>
+      <symbol id="i-printer" viewBox="0 0 24 24"><path d="M7 8V3h10v5"/><path d="M7 17H4v-7a2 2 0 012-2h12a2 2 0 012 2v7h-3"/><path d="M7 14h10v7H7z"/></symbol>
+      <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M10 3l1.8 5.2L17 10l-5.2 1.8L10 17l-1.8-5.2L3 10l5.2-1.8z"/><path d="M18 15l.8 2.2L21 18l-2.2.8L18 21l-.8-2.2L15 18l2.2-.8z"/></symbol>
       <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6 7-11a7 7 0 10-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
       <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 10c0 3 2 5 5 5l1-1.5-2-1-1 .5c-.8-.4-1.4-1-1.8-1.8l.5-1-1-2z"/></symbol>
     </defs>
@@ -96,7 +117,7 @@ p { margin: 0; }
     <div class="site">overline.site</div>
   </div>
 </section>
-<section class="page inside">
+<section class="page inside services">
   <h2>About</h2>
   <p class="about">A public limited company (SA) specialised in providing digital and IT solutions and services, we support businesses and institutions, from developing their tools to securing and connecting their infrastructure.</p>
   <h2>Four disciplines, one team</h2>
@@ -110,6 +131,17 @@ p { margin: 0; }
     <div><span class="ico"><svg viewBox="0 0 24 24"><use href="#i-layers"/></svg></span><h3>From application to cable</h3><p>Software, AI, security and networks are designed together, by the same team, so that they work together.</p></div>
     <div><span class="ico"><svg viewBox="0 0 24 24"><use href="#i-shield"/></svg></span><h3>Security by design</h3><p>Data protection is not added at the end: it is part of every system we deliver.</p></div>
     <div><span class="ico"><svg viewBox="0 0 24 24"><use href="#i-target"/></svg></span><h3>A single point of contact</h3><p>One contact for your projects, from the study to deployment and day-to-day administration.</p></div>
+  </div>
+</section>
+<section class="page inside">
+  <h2>Our products</h2>
+  <p class="about">Overline applications, built around real trades.</p>
+  <div class="products">
+    <div class="product"><span class="ico"><svg viewBox="0 0 24 24"><use href="#i-car"/></svg></span><div><h3><bdi dir="ltr">Mechwar</bdi></h3><small>Transport</small><p>Ride-hailing application in Nouakchott: customers book their ride and see the price before ordering.</p></div></div>
+    <div class="product"><span class="ico"><svg viewBox="0 0 24 24"><use href="#i-qr"/></svg></span><div><h3><bdi dir="ltr">SMART-ORDER</bdi></h3><small>Restaurants and cafés</small><p>Order taking and tracking: smart menu, QR code and real-time interaction between waiter and customer.</p></div></div>
+    <div class="product"><span class="ico"><svg viewBox="0 0 24 24"><use href="#i-milk"/></svg></span><div><h3><bdi dir="ltr">LEMRAH</bdi></h3><small>Fresh milk distribution</small><p>Mobile application for managing the distribution of fresh milk.</p></div></div>
+    <div class="product"><span class="ico"><svg viewBox="0 0 24 24"><use href="#i-printer"/></svg></span><div><h3><bdi dir="ltr">IMPRI-COMPT</bdi></h3><small>Printing businesses</small><p>Application for keeping the accounts of printing businesses.</p></div></div>
+    <div class="product"><span class="ico"><svg viewBox="0 0 24 24"><use href="#i-sparkle"/></svg></span><div><h3><bdi dir="ltr">BEIT-NADHIF</bdi></h3><small>Cleaning companies</small><p>Application for managing a cleaning company.</p></div></div>
   </div>
   <div class="contact">
     <h2>Let's talk about your project</h2>
