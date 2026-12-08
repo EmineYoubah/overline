@@ -46,6 +46,11 @@
       <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="3 7 12 13 21 7"/></symbol>
       <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></symbol>
       <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v3h16v-3"/></symbol>
+      <symbol id="i-car" viewBox="0 0 24 24"><path d="M3 13l2-5.5A2 2 0 016.900 6h10.2a2 2 0 011.9 1.500L21 13v5h-3v-2H6v2H3z"/><path d="M3 13h18"/></symbol>
+      <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM21 14v.01M14 21h.01M18 21h3v-3"/></symbol>
+      <symbol id="i-milk" viewBox="0 0 24 24"><path d="M9 2h6v3l2 4v11a2 2 0 01-2 2H9a2 2 0 01-2-2V9l2-4z"/><path d="M9 5h6M7 13h10"/></symbol>
+      <symbol id="i-printer" viewBox="0 0 24 24"><path d="M7 8V3h10v5"/><path d="M7 17H4v-7a2 2 0 012-2h12a2 2 0 012 2v7h-3"/><path d="M7 14h10v7H7z"/></symbol>
+      <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M10 3l1.8 5.2L17 10l-5.2 1.8L10 17l-1.8-5.2L3 10l5.2-1.8z"/><path d="M18 15l.8 2.2L21 18l-2.2.8L18 21l-.8-2.2L15 18l2.2-.8z"/></symbol>
       <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6 7-11a7 7 0 10-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
       <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 10c0 3 2 5 5 5l1-1.5-2-1-1 .5c-.8-.4-1.4-1-1.8-1.8l.5-1-1-2z"/></symbol>
     </defs>
@@ -59,6 +64,7 @@
       <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
       <nav class="nav" id="nav" aria-label="Main navigation">
         <a href="#poles">Services</a>
+        <a href="#produits">Products</a>
         <a href="#approche">Approach</a>
         <a href="#apropos">About</a>
         <div class="lang" role="group" aria-label="Language">
@@ -141,6 +147,45 @@
             <span class="ico" aria-hidden="true"><svg><use href="#i-network"/></svg></span>
             <h3>Networks and systems</h3>
             <p>Installation and administration of computer networks and systems, deployment and connection of fibre optic networks.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section products" id="produits">
+      <div class="wrap">
+        <h2 class="section-title">Our products</h2>
+        <p class="products-intro">Overline applications, built around real trades.</p>
+        <ul class="product-grid">
+          <li class="product wide">
+            <span class="ico" aria-hidden="true"><svg><use href="#i-car"/></svg></span>
+            <h3><bdi dir="ltr">Mechwar</bdi></h3>
+            <p class="product-kind">Transport</p>
+            <p>Ride-hailing application in Nouakchott: customers book their ride and see the price before ordering.</p>
+          </li>
+          <li class="product wide">
+            <span class="ico" aria-hidden="true"><svg><use href="#i-qr"/></svg></span>
+            <h3><bdi dir="ltr">SMART-ORDER</bdi></h3>
+            <p class="product-kind">Restaurants and cafés</p>
+            <p>Order taking and tracking: smart menu, QR code and real-time interaction between waiter and customer.</p>
+          </li>
+          <li class="product narrow">
+            <span class="ico" aria-hidden="true"><svg><use href="#i-milk"/></svg></span>
+            <h3><bdi dir="ltr">LEMRAH</bdi></h3>
+            <p class="product-kind">Fresh milk distribution</p>
+            <p>Mobile application for managing the distribution of fresh milk.</p>
+          </li>
+          <li class="product narrow">
+            <span class="ico" aria-hidden="true"><svg><use href="#i-printer"/></svg></span>
+            <h3><bdi dir="ltr">IMPRI-COMPT</bdi></h3>
+            <p class="product-kind">Printing businesses</p>
+            <p>Application for keeping the accounts of printing businesses.</p>
+          </li>
+          <li class="product narrow">
+            <span class="ico" aria-hidden="true"><svg><use href="#i-sparkle"/></svg></span>
+            <h3><bdi dir="ltr">BEIT-NADHIF</bdi></h3>
+            <p class="product-kind">Cleaning companies</p>
+            <p>Application for managing a cleaning company.</p>
           </li>
         </ul>
       </div>

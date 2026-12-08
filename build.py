@@ -40,6 +40,13 @@ T = {
         "btn_mail": "Écrire un email", "btn_wa": "Écrire sur WhatsApp",
         "c_mail": "Email", "c_phone": "Téléphone", "c_wa": "WhatsApp", "c_loc": "Localisation",
         "foot": "Tous droits réservés.", "top": "Haut de page",
+        "nav_products": "Produits", "pr_title": "Nos produits",
+        "pr_intro": "Les applications Overline, pensées pour des métiers concrets.",
+        "mw_k": "Transport", "mw_d": "Application de transport avec chauffeur à Nouakchott : le client réserve sa course et voit le prix avant de commander.",
+        "so_k": "Restaurants et cafés", "so_d": "Prise et suivi des commandes : menu intelligent, QR code et échanges en temps réel entre le serveur et le client.",
+        "le_k": "Distribution de lait frais", "le_d": "Application mobile pour gérer la distribution du lait frais.",
+        "ic_k": "Imprimeries", "ic_d": "Application pour tenir la comptabilité des imprimeries.",
+        "bn_k": "Entreprises de nettoyage", "bn_d": "Application pour gérer une entreprise de nettoyage.",
         "br_title": "Téléchargez notre brochure",
         "br_p": "Nos métiers, notre approche et nos coordonnées, en deux pages.",
         "br_btn": "Télécharger la brochure (PDF)", "br_alt": "Aussi disponible en :",
@@ -76,6 +83,13 @@ T = {
         "btn_mail": "Send an email", "btn_wa": "Message on WhatsApp",
         "c_mail": "Email", "c_phone": "Phone", "c_wa": "WhatsApp", "c_loc": "Location",
         "foot": "All rights reserved.", "top": "Back to top",
+        "nav_products": "Products", "pr_title": "Our products",
+        "pr_intro": "Overline applications, built around real trades.",
+        "mw_k": "Transport", "mw_d": "Ride-hailing application in Nouakchott: customers book their ride and see the price before ordering.",
+        "so_k": "Restaurants and cafés", "so_d": "Order taking and tracking: smart menu, QR code and real-time interaction between waiter and customer.",
+        "le_k": "Fresh milk distribution", "le_d": "Mobile application for managing the distribution of fresh milk.",
+        "ic_k": "Printing businesses", "ic_d": "Application for keeping the accounts of printing businesses.",
+        "bn_k": "Cleaning companies", "bn_d": "Application for managing a cleaning company.",
         "br_title": "Download our brochure",
         "br_p": "Our services, our approach and our contact details, in two pages.",
         "br_btn": "Download the brochure (PDF)", "br_alt": "Also available in:",
@@ -112,6 +126,13 @@ T = {
         "btn_mail": "راسلونا عبر البريد", "btn_wa": "راسلونا عبر واتساب",
         "c_mail": "البريد الإلكتروني", "c_phone": "الهاتف", "c_wa": "واتساب", "c_loc": "الموقع",
         "foot": "جميع الحقوق محفوظة.", "top": "أعلى الصفحة",
+        "nav_products": "منتجاتنا", "pr_title": "منتجاتنا",
+        "pr_intro": "تطبيقات Overline، مصممة لمهن واحتياجات ملموسة.",
+        "mw_k": "النقل", "mw_d": "تطبيق لنقل الركاب مع سائق في نواكشوط: يحجز الزبون رحلته ويرى السعر قبل الطلب.",
+        "so_k": "المطاعم والمقاهي", "so_d": "تسجيل الطلبات ومتابعتها: قائمة طعام ذكية، ورمز QR، وتواصل فوري بين النادل والزبون.",
+        "le_k": "توزيع الحليب الطازج", "le_d": "تطبيق للهاتف المحمول لإدارة توزيع الحليب الطازج.",
+        "ic_k": "المطابع", "ic_d": "تطبيق لمسك محاسبة المطابع.",
+        "bn_k": "شركات التنظيف", "bn_d": "تطبيق لإدارة شركة تنظيف.",
         "br_title": "حمّل كتيّبنا",
         "br_p": "تخصصاتنا ومنهجنا وبيانات الاتصال بنا، في صفحتين.",
         "br_btn": "تحميل الكتيّب (PDF)", "br_alt": "متوفر أيضًا بـ:",
@@ -133,6 +154,11 @@ SPRITE = """  <svg width="0" height="0" style="position:absolute" aria-hidden="t
       <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="3 7 12 13 21 7"/></symbol>
       <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></symbol>
       <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v3h16v-3"/></symbol>
+      <symbol id="i-car" viewBox="0 0 24 24"><path d="M3 13l2-5.5A2 2 0 016.900 6h10.2a2 2 0 011.9 1.500L21 13v5h-3v-2H6v2H3z"/><path d="M3 13h18"/></symbol>
+      <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM21 14v.01M14 21h.01M18 21h3v-3"/></symbol>
+      <symbol id="i-milk" viewBox="0 0 24 24"><path d="M9 2h6v3l2 4v11a2 2 0 01-2 2H9a2 2 0 01-2-2V9l2-4z"/><path d="M9 5h6M7 13h10"/></symbol>
+      <symbol id="i-printer" viewBox="0 0 24 24"><path d="M7 8V3h10v5"/><path d="M7 17H4v-7a2 2 0 012-2h12a2 2 0 012 2v7h-3"/><path d="M7 14h10v7H7z"/></symbol>
+      <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M10 3l1.8 5.2L17 10l-5.2 1.8L10 17l-1.8-5.2L3 10l5.2-1.8z"/><path d="M18 15l.8 2.2L21 18l-2.2.8L18 21l-.8-2.2L15 18l2.2-.8z"/></symbol>
       <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6 7-11a7 7 0 10-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
       <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 10c0 3 2 5 5 5l1-1.5-2-1-1 .5c-.8-.4-1.4-1-1.8-1.8l.5-1-1-2z"/></symbol>
     </defs>
@@ -181,6 +207,7 @@ TEMPLATE = """<!DOCTYPE html>
       <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav">@@menu@@</button>
       <nav class="nav" id="nav" aria-label="@@nav_label@@">
         <a href="#poles">@@nav_poles@@</a>
+        <a href="#produits">@@nav_products@@</a>
         <a href="#approche">@@nav_approche@@</a>
         <a href="#apropos">@@nav_about@@</a>
         <div class="lang" role="group" aria-label="@@lang_label@@">
@@ -261,6 +288,45 @@ TEMPLATE = """<!DOCTYPE html>
             <span class="ico" aria-hidden="true"><svg><use href="#i-network"/></svg></span>
             <h3>@@p4_t@@</h3>
             <p>@@p4_d@@</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section products" id="produits">
+      <div class="wrap">
+        <h2 class="section-title">@@pr_title@@</h2>
+        <p class="products-intro">@@pr_intro@@</p>
+        <ul class="product-grid">
+          <li class="product wide">
+            <span class="ico" aria-hidden="true"><svg><use href="#i-car"/></svg></span>
+            <h3><bdi dir="ltr">Mechwar</bdi></h3>
+            <p class="product-kind">@@mw_k@@</p>
+            <p>@@mw_d@@</p>
+          </li>
+          <li class="product wide">
+            <span class="ico" aria-hidden="true"><svg><use href="#i-qr"/></svg></span>
+            <h3><bdi dir="ltr">SMART-ORDER</bdi></h3>
+            <p class="product-kind">@@so_k@@</p>
+            <p>@@so_d@@</p>
+          </li>
+          <li class="product narrow">
+            <span class="ico" aria-hidden="true"><svg><use href="#i-milk"/></svg></span>
+            <h3><bdi dir="ltr">LEMRAH</bdi></h3>
+            <p class="product-kind">@@le_k@@</p>
+            <p>@@le_d@@</p>
+          </li>
+          <li class="product narrow">
+            <span class="ico" aria-hidden="true"><svg><use href="#i-printer"/></svg></span>
+            <h3><bdi dir="ltr">IMPRI-COMPT</bdi></h3>
+            <p class="product-kind">@@ic_k@@</p>
+            <p>@@ic_d@@</p>
+          </li>
+          <li class="product narrow">
+            <span class="ico" aria-hidden="true"><svg><use href="#i-sparkle"/></svg></span>
+            <h3><bdi dir="ltr">BEIT-NADHIF</bdi></h3>
+            <p class="product-kind">@@bn_k@@</p>
+            <p>@@bn_d@@</p>
           </li>
         </ul>
       </div>
