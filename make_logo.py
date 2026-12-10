@@ -4,6 +4,8 @@ Usage : python make_logo.py
 Sortie : logo/mark.png, logo/wordmark.png, logo/full.png, logo/icon-512.png,
          logo/apple-touch-icon.png, favicon.ico, preview.png
 """
+import base64
+import io
 import os
 
 from PIL import Image, ImageDraw
@@ -57,6 +59,16 @@ def icon(size, radius):
 
 
 icon(512, 200).save(os.path.join(LOGO, "icon-512.png"), optimize=True)
+icon(96, 200).save(os.path.join(LOGO, "icon-96.png"), optimize=True)
+
+# ancienne adresse /favicon.svg, encore connue de Google : elle doit montrer le nouveau logo
+buf = io.BytesIO()
+icon(96, 200).save(buf, "PNG", optimize=True)
+with open(os.path.join(ROOT, "favicon.svg"), "w", encoding="utf-8", newline="\n") as f:
+    f.write(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><image width="96" height="96" '
+        f'href="data:image/png;base64,{base64.b64encode(buf.getvalue()).decode()}"/></svg>\n'
+    )
 icon(180, 0).save(os.path.join(LOGO, "apple-touch-icon.png"), optimize=True)
 icon(256, 200).save(os.path.join(ROOT, "favicon.ico"), sizes=[(16, 16), (32, 32), (48, 48)])
 

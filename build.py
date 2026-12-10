@@ -201,6 +201,7 @@ TEMPLATE = """<!DOCTYPE html>
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#0A1F2E">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/logo/icon-96.png" type="image/png" sizes="96x96">
   <link rel="icon" href="/logo/icon-512.png" type="image/png" sizes="512x512">
   <link rel="apple-touch-icon" href="/logo/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
