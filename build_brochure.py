@@ -174,8 +174,8 @@ def page(code):
     <h2>{t['contact_title']}</h2>
     <div class="grid">
       <div class="item">{ico('mail')}<div><small>{t['c_mail']}</small><b>overline@gmail.com</b></div></div>
-      <div class="item">{ico('phone')}<div><small>{t['c_phone']}</small><b>+222 27 70 72 10</b></div></div>
-      <div class="item">{ico('chat')}<div><small>{t['c_wa']}</small><b>+222 27 70 72 10</b></div></div>
+      <div class="item">{ico('phone')}<div><small>{t['c_phone']}</small><b>+222 22 64 64 24</b></div></div>
+      <div class="item">{ico('chat')}<div><small>{t['c_wa']}</small><b>+222 22 64 64 24</b></div></div>
       <div class="item">{ico('pin')}<div><small>{t['c_loc']}</small><b>18°08'39.1"N 15°56'03.7"W</b></div></div>
     </div>
     <div class="url">overline.site</div>

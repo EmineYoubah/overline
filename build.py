@@ -206,7 +206,7 @@ TEMPLATE = """<!DOCTYPE html>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600@@font@@&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"Organization","name":"Overline","url":"https://overline.site/","logo":"https://overline.site/preview.png","description":"@@desc@@","email":"overline@gmail.com","telephone":"+22227707210"}
+  {"@context":"https://schema.org","@type":"Organization","name":"Overline","url":"https://overline.site/","logo":"https://overline.site/preview.png","description":"@@desc@@","email":"overline@gmail.com","telephone":"+22222646424"}
   </script>
 </head>
 <body>
@@ -438,8 +438,8 @@ TEMPLATE = """<!DOCTYPE html>
         </div>
         <dl class="coords">
           <div><span class="ico ico-sm" aria-hidden="true"><svg><use href="#i-mail"/></svg></span><dt>@@c_mail@@</dt><dd><a href="mailto:overline@gmail.com">overline@gmail.com</a></dd></div>
-          <div><span class="ico ico-sm" aria-hidden="true"><svg><use href="#i-phone"/></svg></span><dt>@@c_phone@@</dt><dd><a href="tel:+22227707210" dir="ltr">+222 27 70 72 10</a></dd></div>
-          <div><span class="ico ico-sm" aria-hidden="true"><svg><use href="#i-chat"/></svg></span><dt>@@c_wa@@</dt><dd><a href="https://wa.me/22227707210" target="_blank" rel="noopener" dir="ltr">+222 27 70 72 10</a></dd></div>
+          <div><span class="ico ico-sm" aria-hidden="true"><svg><use href="#i-phone"/></svg></span><dt>@@c_phone@@</dt><dd><a href="tel:+22222646424" dir="ltr">+222 22 64 64 24</a></dd></div>
+          <div><span class="ico ico-sm" aria-hidden="true"><svg><use href="#i-chat"/></svg></span><dt>@@c_wa@@</dt><dd><a href="https://wa.me/22222646424" target="_blank" rel="noopener" dir="ltr">+222 22 64 64 24</a></dd></div>
           <div><span class="ico ico-sm" aria-hidden="true"><svg><use href="#i-pin"/></svg></span><dt>@@c_loc@@</dt><dd><a href="https://www.google.com/maps/search/?api=1&amp;query=18.144194,-15.934361" target="_blank" rel="noopener" dir="ltr">18°08'39.1"N 15°56'03.7"W</a></dd></div>
         </dl>
       </div>
