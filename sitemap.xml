@@ -21,4 +21,25 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://overline.site/ar/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://overline.site/"/>
   </url>
+  <url>
+    <loc>https://overline.site/tia/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://overline.site/tia/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://overline.site/en/tia/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://overline.site/ar/tia/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://overline.site/tia/"/>
+  </url>
+  <url>
+    <loc>https://overline.site/en/tia/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://overline.site/tia/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://overline.site/en/tia/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://overline.site/ar/tia/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://overline.site/tia/"/>
+  </url>
+  <url>
+    <loc>https://overline.site/ar/tia/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://overline.site/tia/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://overline.site/en/tia/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://overline.site/ar/tia/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://overline.site/tia/"/>
+  </url>
 </urlset>

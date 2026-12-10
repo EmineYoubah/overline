@@ -1,0 +1,57 @@
+/* Page produit TIA : couleurs de la charte TIA */
+.tia-page {
+  --tia-graphite: #252b30;
+  --tia-deep: #075985;
+  --tia-ocean: #0e7490;
+  --tia-metal: #64748b;
+  --tia-silver: #cbd5dc;
+  --tia-mist: #f4f6f8;
+  background: var(--tia-mist);
+}
+.tia-page .header.solid { background: rgba(37, 43, 48, .96); }
+@media (max-width: 1140px) { .tia-page .nav { background: var(--tia-graphite); } }
+
+.tia-hero { background: var(--tia-graphite); color: #e8eef2; padding: 152px 0 96px; }
+.tia-hero-in { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px 72px; align-items: center; }
+.tia-hero h1 { font-size: clamp(2.2rem, 5vw, 3.8rem); line-height: 1.1; letter-spacing: -.025em; color: #fff; max-width: 16ch; }
+[dir="rtl"] .tia-hero h1 { line-height: 1.35; letter-spacing: 0; }
+.tia-lead { margin-top: 24px; font-size: 1.2rem; color: var(--tia-silver); max-width: 50ch; }
+.tia-btn { background: var(--tia-ocean); color: #fff; }
+.tia-btn:hover { background: #1089a9; }
+.tia-logo { width: 100%; max-width: 380px; height: auto; justify-self: center; background: var(--tia-mist); border-radius: 24px; padding: 20px; }
+
+.tia-intro { margin-top: 16px; color: #4b5a6b; font-size: 1.15rem; max-width: 56ch; }
+.tia-page .section-title { color: var(--tia-graphite); max-width: 24ch; }
+.tia-subs { background: #fff; border-block: 1px solid var(--tia-silver); }
+
+.plans { list-style: none; margin: 48px 0 0; padding: 0; display: grid; gap: 20px; }
+.plans-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.plans-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.plan { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--tia-silver); border-top: 5px solid var(--tia-deep); border-radius: 16px; padding: 26px 22px; }
+.tia-subs .plan { background: var(--tia-mist); border-top-color: var(--tia-ocean); }
+.plan h3 { font-size: 1.45rem; color: var(--tia-graphite); }
+.plan-for { margin-top: 6px; color: var(--tia-ocean); font-weight: 600; font-size: .96rem; line-height: 1.45; min-height: 2.9em; }
+.plan-label { margin-top: 18px; color: #4b5a6b; font-size: .9rem; }
+.plan-price { font: 700 2rem/1.2 var(--font-display); color: var(--tia-deep); }
+.plan-price span { font-size: .95rem; color: #4b5a6b; font-family: var(--font-body); font-weight: 600; }
+.tia-subs .plan-price { margin-top: 14px; }
+.plan-old { color: #55647a; font-size: .9rem; line-height: 1.45; }
+.plan-list { list-style: none; margin: 20px 0 0; padding: 16px 0 0; border-top: 1px solid var(--tia-silver); font-size: .96rem; line-height: 1.45; color: var(--tia-graphite); }
+.plan-list li { position: relative; padding-inline-start: 18px; margin-bottom: 9px; }
+.plan-list li::before { content: ""; position: absolute; inset-inline-start: 0; top: .55em; width: 7px; height: 7px; border-radius: 50%; background: var(--tia-ocean); }
+.plan-extra { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--tia-silver); color: var(--tia-deep); font-weight: 600; font-size: .92rem; line-height: 1.45; }
+
+@media (max-width: 1000px) {
+  .plans-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .tia-hero { padding: 128px 0 72px; }
+  .tia-hero-in { grid-template-columns: 1fr; }
+  .tia-logo { max-width: 260px; }
+  .plans-3 { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .plans-4 { grid-template-columns: 1fr; }
+  .plans { margin-top: 32px; gap: 14px; }
+  .plan-for { min-height: 0; }
+}
