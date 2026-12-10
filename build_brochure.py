@@ -37,7 +37,8 @@ p { margin: 0; }
 .cover { background: #0a1f2e; color: #e8eef2; padding: 26mm 22mm 22mm; display: flex; flex-direction: column; }
 .cover .line { position: absolute; top: 0; bottom: 0; inset-inline-start: 11mm; width: 0.6mm; background: rgba(245,165,36,.5); }
 .brand { display: flex; align-items: center; gap: 4mm; font: 700 22pt "Bricolage Grotesque", "Segoe UI", sans-serif; color: #fff; direction: ltr; align-self: flex-start; }
-.brand i { width: 11mm; height: 1.4mm; background: #f5a524; border-radius: 1mm; display: block; }
+.brand img { height: 17mm; width: auto; display: block; }
+.brand img.name { height: 9.5mm; }
 .cover h1 { margin-top: 38mm; font-size: 36pt; line-height: 1.12; letter-spacing: -.02em; color: #fff; max-width: 150mm; }
 [dir=rtl] .cover h1 { line-height: 1.4; }
 .cover h1 .over { display: inline-block; border-top: 1.4mm solid #f5a524; padding-top: 3mm; }
@@ -130,7 +131,7 @@ def page(code):
 {build.SPRITE}
 <section class="page cover">
   <div class="line"></div>
-  <div class="brand"><i></i>Overline</div>
+  <div class="brand"><img src="../logo/mark.png" alt=""><img class="name" src="../logo/wordmark.png" alt="Overline"></div>
   <h1><span class="over">{t['h1_over']}</span>{t['h1_rest']}</h1>
   <p class="lead">{t['lead']}</p>
   <svg class="motif" viewBox="0 0 300 300" aria-hidden="true">

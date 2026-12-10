@@ -200,13 +200,15 @@ TEMPLATE = """<!DOCTYPE html>
   <meta property="og:image:alt" content="Overline">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#0A1F2E">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/logo/icon-512.png" type="image/png" sizes="512x512">
+  <link rel="apple-touch-icon" href="/logo/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600@@font@@&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"Organization","name":"Overline","url":"https://overline.site/","logo":"https://overline.site/preview.png","description":"@@desc@@","email":"overline.ofice@gmail.com","telephone":"+22222646424"}
+  {"@context":"https://schema.org","@type":"Organization","name":"Overline","url":"https://overline.site/","logo":"https://overline.site/logo/icon-512.png","description":"@@desc@@","email":"overline.ofice@gmail.com","telephone":"+22222646424"}
   </script>
 </head>
 <body>
@@ -217,7 +219,7 @@ TEMPLATE = """<!DOCTYPE html>
 
   <header class="header" id="header">
     <div class="wrap header-in">
-      <a class="brand" href="@@path@@" aria-label="@@brand_label@@"><span class="brand-mark" aria-hidden="true"></span>Overline</a>
+      <a class="brand" href="@@path@@" aria-label="@@brand_label@@"><img class="brand-icon" src="/logo/mark.png" alt="" width="402" height="332"><img class="brand-name" src="/logo/wordmark.png" alt="" width="900" height="183"></a>
       <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav">@@menu@@</button>
       <nav class="nav" id="nav" aria-label="@@nav_label@@">
         <a href="#poles">@@nav_poles@@</a>

@@ -273,3 +273,8 @@ p { margin: 0; text-wrap: pretty; }
 @media (min-width: 601px) and (max-width: 900px) {
   .product:nth-child(2):last-child { grid-column: span 3; }
 }
+
+/* Logo */
+.brand { direction: ltr; gap: 10px; min-height: 44px; }
+.brand-icon { height: 36px; width: auto; display: block; }
+.brand-name { height: 23px; width: auto; display: block; }
