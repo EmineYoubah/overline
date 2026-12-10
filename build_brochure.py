@@ -83,6 +83,15 @@ p { margin: 0; }
 .services .pole p { font-size: 10.2pt; }
 .services .approach h3 { font-size: 11.4pt; }
 .services .approach p { font-size: 9.8pt; }
+.inside .work-title { margin-top: 9mm; }
+.products.work { display: grid; grid-template-columns: 1fr 1fr; column-gap: 8mm; }
+.work .product { grid-template-columns: 10mm 1fr; gap: 4mm; padding: 3.5mm 0; }
+.work .product .ico { width: 10mm; height: 10mm; border-radius: 2.4mm; }
+.work .product .ico svg { width: 5mm; height: 5mm; }
+.work .product h3 { font-size: 11pt; }
+.work .product small { font-size: 8.4pt; }
+.work .product p { font-size: 8.6pt; line-height: 1.45; }
+[dir=rtl] .work .product p { line-height: 1.7; }
 .contact { position: absolute; inset-inline: 0; bottom: 0; background: #0a1f2e; color: #e8eef2; padding: 6.5mm 20mm 7mm; }
 .contact h2 { color: #fff; font-size: 13.5pt; margin-bottom: 3mm; }
 .contact .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2.4mm 8mm; }
@@ -155,7 +164,11 @@ def page(code):
   <h2>{t['pr_title']}</h2>
   <p class="about">{t['pr_intro']}</p>
   <div class="products">
-{products(t)}
+{products(t, PRODUCTS)}
+  </div>
+  <h2 class="work-title">{t['wk_title']}</h2>
+  <div class="products work">
+{products(t, WORK)}
   </div>
   <div class="contact">
     <h2>{t['contact_title']}</h2>
@@ -174,6 +187,10 @@ def page(code):
 
 
 PRODUCTS = [
+    ("i-calc", "TIA", "tia"),
+    ("i-engine", None, "da"),  # nom traduit : clé da_n
+]
+WORK = [
     ("i-car", "Mechwar", "mw"),
     ("i-qr", "SMART-ORDER", "so"),
     ("i-milk", "LEMRAH", "le"),
@@ -182,11 +199,11 @@ PRODUCTS = [
 ]
 
 
-def products(t):
+def products(t, items):
     return "\n".join(
         f'    <div class="product"><span class="ico"><svg viewBox="0 0 24 24"><use href="#{icon}"/></svg></span>'
-        f'<div><h3><bdi dir="ltr">{name}</bdi></h3><small>{t[key + "_k"]}</small><p>{t[key + "_d"]}</p></div></div>'
-        for icon, name, key in PRODUCTS
+        f'<div><h3><bdi>{name or t[key + "_n"]}</bdi></h3><small><bdi>{t[key + "_k"]}</bdi></small><p>{t[key + "_d"]}</p></div></div>'
+        for icon, name, key in items
     )
 
 

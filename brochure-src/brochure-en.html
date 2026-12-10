@@ -69,6 +69,15 @@ p { margin: 0; }
 .services .pole p { font-size: 10.2pt; }
 .services .approach h3 { font-size: 11.4pt; }
 .services .approach p { font-size: 9.8pt; }
+.inside .work-title { margin-top: 9mm; }
+.products.work { display: grid; grid-template-columns: 1fr 1fr; column-gap: 8mm; }
+.work .product { grid-template-columns: 10mm 1fr; gap: 4mm; padding: 3.5mm 0; }
+.work .product .ico { width: 10mm; height: 10mm; border-radius: 2.4mm; }
+.work .product .ico svg { width: 5mm; height: 5mm; }
+.work .product h3 { font-size: 11pt; }
+.work .product small { font-size: 8.4pt; }
+.work .product p { font-size: 8.6pt; line-height: 1.45; }
+[dir=rtl] .work .product p { line-height: 1.7; }
 .contact { position: absolute; inset-inline: 0; bottom: 0; background: #0a1f2e; color: #e8eef2; padding: 6.5mm 20mm 7mm; }
 .contact h2 { color: #fff; font-size: 13.5pt; margin-bottom: 3mm; }
 .contact .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2.4mm 8mm; }
@@ -97,6 +106,8 @@ p { margin: 0; }
       <symbol id="i-milk" viewBox="0 0 24 24"><path d="M9 2h6v3l2 4v11a2 2 0 01-2 2H9a2 2 0 01-2-2V9l2-4z"/><path d="M9 5h6M7 13h10"/></symbol>
       <symbol id="i-printer" viewBox="0 0 24 24"><path d="M7 8V3h10v5"/><path d="M7 17H4v-7a2 2 0 012-2h12a2 2 0 012 2v7h-3"/><path d="M7 14h10v7H7z"/></symbol>
       <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M10 3l1.8 5.2L17 10l-5.2 1.8L10 17l-1.8-5.2L3 10l5.2-1.8z"/><path d="M18 15l.8 2.2L21 18l-2.2.8L18 21l-.8-2.2L15 18l2.2-.8z"/></symbol>
+      <symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8v4H8zM8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/></symbol>
+      <symbol id="i-engine" viewBox="0 0 24 24"><path d="M8 5h6M11 5v3M6 8h9l3 3h1v-1h2v8h-2v-1h-1l-2 2H9l-3-3H4v-3H2m2-2v6m2-8v10"/></symbol>
       <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6 7-11a7 7 0 10-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
       <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 10c0 3 2 5 5 5l1-1.5-2-1-1 .5c-.8-.4-1.4-1-1.8-1.8l.5-1-1-2z"/></symbol>
     </defs>
@@ -135,13 +146,18 @@ p { margin: 0; }
 </section>
 <section class="page inside">
   <h2>Our products</h2>
-  <p class="about">Overline applications, built around real trades.</p>
+  <p class="about">The software we offer.</p>
   <div class="products">
-    <div class="product"><span class="ico"><svg viewBox="0 0 24 24"><use href="#i-car"/></svg></span><div><h3><bdi dir="ltr">Mechwar</bdi></h3><small>Transport</small><p>Ride-hailing application in Nouakchott: customers book their ride and see the price before ordering.</p></div></div>
-    <div class="product"><span class="ico"><svg viewBox="0 0 24 24"><use href="#i-qr"/></svg></span><div><h3><bdi dir="ltr">SMART-ORDER</bdi></h3><small>Restaurants and cafés</small><p>Order taking and tracking: smart menu, QR code and real-time interaction between waiter and customer.</p></div></div>
-    <div class="product"><span class="ico"><svg viewBox="0 0 24 24"><use href="#i-milk"/></svg></span><div><h3><bdi dir="ltr">LEMRAH</bdi></h3><small>Fresh milk distribution</small><p>Mobile application for managing the distribution of fresh milk.</p></div></div>
-    <div class="product"><span class="ico"><svg viewBox="0 0 24 24"><use href="#i-printer"/></svg></span><div><h3><bdi dir="ltr">IMPRI-COMPT</bdi></h3><small>Printing businesses</small><p>Application for keeping the accounts of printing businesses.</p></div></div>
-    <div class="product"><span class="ico"><svg viewBox="0 0 24 24"><use href="#i-sparkle"/></svg></span><div><h3><bdi dir="ltr">BEIT-NADHIF</bdi></h3><small>Cleaning companies</small><p>Application for managing a cleaning company.</p></div></div>
+    <div class="product"><span class="ico"><svg viewBox="0 0 24 24"><use href="#i-calc"/></svg></span><div><h3><bdi>TIA</bdi></h3><small><bdi>The Intelligent Accountant</bdi></small><p>Multi-company, multi-activity, multi-user and multi-currency accounting application.</p></div></div>
+    <div class="product"><span class="ico"><svg viewBox="0 0 24 24"><use href="#i-engine"/></svg></span><div><h3><bdi>Car Diagnostics</bdi></h3><small><bdi>Windows application</bdi></small><p>Shows the car's live data and check engine warnings. The Pro version clears fault codes and analyses them with AI.</p></div></div>
+  </div>
+  <h2 class="work-title">Previous work</h2>
+  <div class="products work">
+    <div class="product"><span class="ico"><svg viewBox="0 0 24 24"><use href="#i-car"/></svg></span><div><h3><bdi>Mechwar</bdi></h3><small><bdi>Transport</bdi></small><p>Ride-hailing application in Nouakchott: customers book their ride and see the price before ordering.</p></div></div>
+    <div class="product"><span class="ico"><svg viewBox="0 0 24 24"><use href="#i-qr"/></svg></span><div><h3><bdi>SMART-ORDER</bdi></h3><small><bdi>Restaurants and cafés</bdi></small><p>Order taking and tracking: smart menu, QR code and real-time interaction between waiter and customer.</p></div></div>
+    <div class="product"><span class="ico"><svg viewBox="0 0 24 24"><use href="#i-milk"/></svg></span><div><h3><bdi>LEMRAH</bdi></h3><small><bdi>Fresh milk distribution</bdi></small><p>Mobile application for managing the distribution of fresh milk.</p></div></div>
+    <div class="product"><span class="ico"><svg viewBox="0 0 24 24"><use href="#i-printer"/></svg></span><div><h3><bdi>IMPRI-COMPT</bdi></h3><small><bdi>Printing businesses</bdi></small><p>Application for keeping the accounts of printing businesses.</p></div></div>
+    <div class="product"><span class="ico"><svg viewBox="0 0 24 24"><use href="#i-sparkle"/></svg></span><div><h3><bdi>BEIT-NADHIF</bdi></h3><small><bdi>Cleaning companies</bdi></small><p>Application for managing a cleaning company.</p></div></div>
   </div>
   <div class="contact">
     <h2>Let's talk about your project</h2>

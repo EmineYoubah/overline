@@ -41,14 +41,18 @@ T = {
         "c_mail": "Email", "c_phone": "Téléphone", "c_wa": "WhatsApp", "c_loc": "Localisation",
         "foot": "Tous droits réservés.", "top": "Haut de page",
         "nav_products": "Produits", "pr_title": "Nos produits",
-        "pr_intro": "Les applications Overline, pensées pour des métiers concrets.",
+        "pr_intro": "Les logiciels que nous proposons.",
+        "nav_work": "Réalisations", "wk_title": "Nos réalisations",
+        "wk_intro": "Des applications que nous avons déjà conçues pour des métiers concrets.",
+        "tia_k": "The Intelligent Accountant", "tia_d": "Application de comptabilité multi-entreprises, multi-activités, multi-utilisateurs et multi-devises.",
+        "da_n": "Diagnostic Auto", "da_k": "Application Windows", "da_d": "Affiche en direct les données de la voiture et les voyants moteur (check engine). La version Pro efface les codes défaut et les analyse avec l'IA.",
         "mw_k": "Transport", "mw_d": "Application de transport avec chauffeur à Nouakchott : le client réserve sa course et voit le prix avant de commander.",
         "so_k": "Restaurants et cafés", "so_d": "Prise et suivi des commandes : menu intelligent, QR code et échanges en temps réel entre le serveur et le client.",
         "le_k": "Distribution de lait frais", "le_d": "Application mobile pour gérer la distribution du lait frais.",
         "ic_k": "Imprimeries", "ic_d": "Application pour tenir la comptabilité des imprimeries.",
         "bn_k": "Entreprises de nettoyage", "bn_d": "Application pour gérer une entreprise de nettoyage.",
         "br_title": "Téléchargez notre brochure",
-        "br_p": "Nos métiers, nos produits, notre approche et nos coordonnées, en trois pages.",
+        "br_p": "Nos métiers, nos produits, nos réalisations et nos coordonnées, en trois pages.",
         "br_btn": "Télécharger la brochure (PDF)", "br_alt": "Aussi disponible en :",
         "font": "",
     },
@@ -84,14 +88,18 @@ T = {
         "c_mail": "Email", "c_phone": "Phone", "c_wa": "WhatsApp", "c_loc": "Location",
         "foot": "All rights reserved.", "top": "Back to top",
         "nav_products": "Products", "pr_title": "Our products",
-        "pr_intro": "Overline applications, built around real trades.",
+        "pr_intro": "The software we offer.",
+        "nav_work": "Work", "wk_title": "Previous work",
+        "wk_intro": "Applications we have already built for real trades.",
+        "tia_k": "The Intelligent Accountant", "tia_d": "Multi-company, multi-activity, multi-user and multi-currency accounting application.",
+        "da_n": "Car Diagnostics", "da_k": "Windows application", "da_d": "Shows the car's live data and check engine warnings. The Pro version clears fault codes and analyses them with AI.",
         "mw_k": "Transport", "mw_d": "Ride-hailing application in Nouakchott: customers book their ride and see the price before ordering.",
         "so_k": "Restaurants and cafés", "so_d": "Order taking and tracking: smart menu, QR code and real-time interaction between waiter and customer.",
         "le_k": "Fresh milk distribution", "le_d": "Mobile application for managing the distribution of fresh milk.",
         "ic_k": "Printing businesses", "ic_d": "Application for keeping the accounts of printing businesses.",
         "bn_k": "Cleaning companies", "bn_d": "Application for managing a cleaning company.",
         "br_title": "Download our brochure",
-        "br_p": "Our services, our products, our approach and our contact details, in three pages.",
+        "br_p": "Our services, our products, our previous work and our contact details, in three pages.",
         "br_btn": "Download the brochure (PDF)", "br_alt": "Also available in:",
         "font": "",
     },
@@ -127,14 +135,18 @@ T = {
         "c_mail": "البريد الإلكتروني", "c_phone": "الهاتف", "c_wa": "واتساب", "c_loc": "الموقع",
         "foot": "جميع الحقوق محفوظة.", "top": "أعلى الصفحة",
         "nav_products": "منتجاتنا", "pr_title": "منتجاتنا",
-        "pr_intro": "تطبيقات Overline، مصممة لمهن واحتياجات ملموسة.",
+        "pr_intro": "البرمجيات التي نقدمها.",
+        "nav_work": "أعمالنا", "wk_title": "أعمال سابقة",
+        "wk_intro": "تطبيقات سبق أن أنجزناها لمهن واحتياجات ملموسة.",
+        "tia_k": "The Intelligent Accountant", "tia_d": "تطبيق محاسبة متعدد الشركات والأنشطة والمستخدمين والعملات.",
+        "da_n": "تشخيص السيارات", "da_k": "تطبيق ويندوز", "da_d": "يعرض بيانات السيارة مباشرة وأضواء تحذير المحرك (Check Engine). وتتيح النسخة الاحترافية مسح رموز الأعطال وتحليلها بالذكاء الاصطناعي.",
         "mw_k": "النقل", "mw_d": "تطبيق لنقل الركاب مع سائق في نواكشوط: يحجز الزبون رحلته ويرى السعر قبل الطلب.",
         "so_k": "المطاعم والمقاهي", "so_d": "تسجيل الطلبات ومتابعتها: قائمة طعام ذكية، ورمز QR، وتواصل فوري بين النادل والزبون.",
         "le_k": "توزيع الحليب الطازج", "le_d": "تطبيق للهاتف المحمول لإدارة توزيع الحليب الطازج.",
         "ic_k": "المطابع", "ic_d": "تطبيق لمسك محاسبة المطابع.",
         "bn_k": "شركات التنظيف", "bn_d": "تطبيق لإدارة شركة تنظيف.",
         "br_title": "حمّل كتيّبنا",
-        "br_p": "تخصصاتنا ومنتجاتنا ومنهجنا وبيانات الاتصال بنا، في ثلاث صفحات.",
+        "br_p": "تخصصاتنا ومنتجاتنا وأعمالنا السابقة وبيانات الاتصال بنا، في ثلاث صفحات.",
         "br_btn": "تحميل الكتيّب (PDF)", "br_alt": "متوفر أيضًا بـ:",
         "font": "&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700",
     },
@@ -159,6 +171,8 @@ SPRITE = """  <svg width="0" height="0" style="position:absolute" aria-hidden="t
       <symbol id="i-milk" viewBox="0 0 24 24"><path d="M9 2h6v3l2 4v11a2 2 0 01-2 2H9a2 2 0 01-2-2V9l2-4z"/><path d="M9 5h6M7 13h10"/></symbol>
       <symbol id="i-printer" viewBox="0 0 24 24"><path d="M7 8V3h10v5"/><path d="M7 17H4v-7a2 2 0 012-2h12a2 2 0 012 2v7h-3"/><path d="M7 14h10v7H7z"/></symbol>
       <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M10 3l1.8 5.2L17 10l-5.2 1.8L10 17l-1.8-5.2L3 10l5.2-1.8z"/><path d="M18 15l.8 2.2L21 18l-2.2.8L18 21l-.8-2.2L15 18l2.2-.8z"/></symbol>
+      <symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8v4H8zM8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/></symbol>
+      <symbol id="i-engine" viewBox="0 0 24 24"><path d="M8 5h6M11 5v3M6 8h9l3 3h1v-1h2v8h-2v-1h-1l-2 2H9l-3-3H4v-3H2m2-2v6m2-8v10"/></symbol>
       <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6 7-11a7 7 0 10-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
       <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 10c0 3 2 5 5 5l1-1.5-2-1-1 .5c-.8-.4-1.4-1-1.8-1.8l.5-1-1-2z"/></symbol>
     </defs>
@@ -208,6 +222,7 @@ TEMPLATE = """<!DOCTYPE html>
       <nav class="nav" id="nav" aria-label="@@nav_label@@">
         <a href="#poles">@@nav_poles@@</a>
         <a href="#produits">@@nav_products@@</a>
+        <a href="#realisations">@@nav_work@@</a>
         <a href="#approche">@@nav_approche@@</a>
         <a href="#apropos">@@nav_about@@</a>
         <div class="lang" role="group" aria-label="@@lang_label@@">
@@ -297,6 +312,27 @@ TEMPLATE = """<!DOCTYPE html>
       <div class="wrap">
         <h2 class="section-title">@@pr_title@@</h2>
         <p class="products-intro">@@pr_intro@@</p>
+        <ul class="product-grid">
+          <li class="product wide">
+            <span class="ico" aria-hidden="true"><svg><use href="#i-calc"/></svg></span>
+            <h3><bdi dir="ltr">TIA</bdi></h3>
+            <p class="product-kind"><bdi>@@tia_k@@</bdi></p>
+            <p>@@tia_d@@</p>
+          </li>
+          <li class="product wide">
+            <span class="ico" aria-hidden="true"><svg><use href="#i-engine"/></svg></span>
+            <h3>@@da_n@@</h3>
+            <p class="product-kind"><bdi>@@da_k@@</bdi></p>
+            <p>@@da_d@@</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section products work" id="realisations">
+      <div class="wrap">
+        <h2 class="section-title">@@wk_title@@</h2>
+        <p class="products-intro">@@wk_intro@@</p>
         <ul class="product-grid">
           <li class="product wide">
             <span class="ico" aria-hidden="true"><svg><use href="#i-car"/></svg></span>

@@ -227,7 +227,7 @@ p { margin: 0; text-wrap: pretty; }
 @media (max-width: 480px) { .btn-ink { width: 100%; } }
 
 /* Menu replié */
-@media (max-width: 1040px) {
+@media (max-width: 1140px) {
   .menu-btn { display: block; }
   .nav { display: none; position: absolute; top: 68px; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 4px; padding: 16px 24px 24px; background: var(--ink); border-bottom: 1px solid rgba(255,255,255,.1); }
   .nav.open { display: flex; }
@@ -257,4 +257,19 @@ p { margin: 0; text-wrap: pretty; }
 @media (max-width: 600px) {
   .product.wide, .product.narrow { grid-column: 1 / -1; padding: 24px; }
   .product-grid { margin-top: 32px; gap: 14px; }
+}
+
+/* Réalisations : même grille, variante claire */
+.products.work { background: var(--paper); color: var(--ink); }
+.work .section-title { color: var(--ink); }
+.work .products-intro { color: var(--ink-soft); }
+.work .product { background: #fff; border-color: var(--line); }
+.work .product .ico { background: var(--ink); }
+.work .product h3 { color: var(--ink); }
+.work .product p { color: var(--ink-soft); }
+.work .product .product-kind { color: var(--link); }
+
+/* Tablette : deux produits côte à côte à largeur égale */
+@media (min-width: 601px) and (max-width: 900px) {
+  .product:nth-child(2):last-child { grid-column: span 3; }
 }
