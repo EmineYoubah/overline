@@ -1,6 +1,6 @@
 // À renseigner : coordonnées de contact (laisser vide pour masquer le bouton).
 const CONTACT = {
-  email: "overline@gmail.com",
+  email: "overline.ofice@gmail.com",
   whatsapp: "22222646424", // numéro international sans + ni espaces
 };
 
