@@ -316,7 +316,7 @@ TEMPLATE = """<!DOCTYPE html>
         <p class="products-intro">@@pr_intro@@</p>
         <ul class="product-grid">
           <li class="product wide linked">
-            <img class="product-logo" src="/tia-assets/mark.png" alt="" width="240" height="168">
+            <img class="product-logo" src="/tia-assets/badge.png" alt="" width="360" height="360">
             <h3><a href="@@path@@tia/"><bdi dir="ltr">TIA</bdi></a></h3>
             <p class="product-kind"><bdi>@@tia_k@@</bdi></p>
             <p>@@tia_d@@</p>
