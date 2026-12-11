@@ -8,17 +8,17 @@ const mail = document.getElementById("mail-link");
 const wa = document.getElementById("wa-link");
 const missing = document.getElementById("contact-missing");
 
-if (CONTACT.email) {
+if (CONTACT.email && mail) {
   mail.href = "mailto:" + CONTACT.email;
   mail.hidden = false;
 }
-if (CONTACT.whatsapp) {
+if (CONTACT.whatsapp && wa) {
   wa.href = "https://wa.me/" + CONTACT.whatsapp.replace(/\D/g, "");
   wa.target = "_blank";
   wa.rel = "noopener";
   wa.hidden = false;
 }
-if (!CONTACT.email && !CONTACT.whatsapp) missing.hidden = false;
+if (!CONTACT.email && !CONTACT.whatsapp && missing) missing.hidden = false;
 
 document.getElementById("year").textContent = new Date().getFullYear();
 

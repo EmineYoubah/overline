@@ -6,8 +6,43 @@ le contenu vient du catalogue tia-assets/TIA-catalogue.pdf.
 import os
 
 import build
+from api.questions import LANGS, SECTIONS
 
 TIA_PATHS = {c: p + "tia/" for c, p in build.PATHS.items()}
+FORM_PATHS = {c: p + "questionnaire/" for c, p in TIA_PATHS.items()}
+
+Q = {
+    "fr": {
+        "title": "Découverte de votre entreprise | TIA par Overline",
+        "h1": "Découverte de votre entreprise",
+        "lead": "Quelques questions pour comprendre votre activité et votre organisation, afin de vous proposer la solution et l'installation adaptées. Ces réponses ne vous engagent pas.",
+        "required": "Les champs marqués d'une étoile sont obligatoires. Répondez aux autres comme vous le pouvez.",
+        "send": "Envoyer mes réponses",
+        "error": "L'envoi n'a pas abouti. Vos réponses sont conservées : réessayez dans un instant, ou appelez-nous au +222 22 64 64 24.",
+        "done_t": "Merci, vos réponses sont enregistrées.", "done_p": "Nous vous recontacterons rapidement.", "back": "Revenir à TIA",
+        "cta_t": "Parlez-nous de votre entreprise", "cta_p": "Répondez à quelques questions : nous vous proposerons la formule et l'installation adaptées.", "cta": "Remplir le questionnaire",
+    },
+    "en": {
+        "title": "Tell us about your company | TIA by Overline",
+        "h1": "Tell us about your company",
+        "lead": "A few questions to understand your business and how you are organised, so we can suggest the right solution and setup. Your answers do not commit you to anything.",
+        "required": "Fields marked with a star are required. Answer the others as best you can.",
+        "send": "Send my answers",
+        "error": "Your answers could not be sent. They are still here: try again in a moment, or call us on +222 22 64 64 24.",
+        "done_t": "Thank you, your answers have been saved.", "done_p": "We will get back to you shortly.", "back": "Back to TIA",
+        "cta_t": "Tell us about your company", "cta_p": "Answer a few questions and we will suggest the right plan and setup.", "cta": "Fill in the questionnaire",
+    },
+    "ar": {
+        "title": "التعرّف على مؤسستكم | TIA من Overline",
+        "h1": "التعرّف على مؤسستكم",
+        "lead": "بعض الأسئلة لفهم نشاطكم وتنظيمكم، حتى نقترح عليكم الحل والتركيب المناسبين. إجاباتكم لا تلزمكم بشيء.",
+        "required": "الحقول المعلّمة بنجمة إلزامية. أجيبوا عن الباقي حسب استطاعتكم.",
+        "send": "إرسال الإجابات",
+        "error": "تعذّر الإرسال. إجاباتكم ما زالت محفوظة هنا: أعيدوا المحاولة بعد قليل، أو اتصلوا بنا على 24 64 64 22 222+.",
+        "done_t": "شكرًا، تم حفظ إجاباتكم.", "done_p": "سنتواصل معكم قريبًا.", "back": "العودة إلى TIA",
+        "cta_t": "حدّثونا عن مؤسستكم", "cta_p": "أجيبوا عن بعض الأسئلة وسنقترح عليكم الباقة والتركيب المناسبين.", "cta": "املأ الاستبيان",
+    },
+}
 
 # Prix en nouvelles ouguiyas (MRU) ; 1 MRU = 10 anciennes ouguiyas.
 PACKS = [  # nom, prix, abonnement mensuel conseillé
@@ -167,14 +202,89 @@ def content(code):
       </div>
     </section>
 
+    <section class="section tia-cta" id="questionnaire">
+      <div class="wrap">
+        <h2 class="section-title">{Q[code]["cta_t"]}</h2>
+        <p class="tia-intro">{Q[code]["cta_p"]}</p>
+        <div class="actions"><a class="btn tia-btn" href="{FORM_PATHS[code]}">{Q[code]["cta"]}</a></div>
+      </div>
+    </section>
+
 """
 
 
-def render(code):
+def control(f, i):
+    """Un champ du questionnaire ; i = rang de la langue."""
+    fid, label = f["id"], f["label"][i]
+    number = f'<span class="q-num">{f["number"]}.</span> ' if f["number"] else ""
+    star = ' <span class="q-star" aria-hidden="true">*</span>' if f["required"] else ""
+    req = " required" if f["required"] else ""
+    if f["kind"] in ("one", "many"):
+        kind = "radio" if f["kind"] == "one" else "checkbox"
+        choices = "".join(
+            f'<label class="q-choice"><input type="{kind}" name="{fid}" value="{key}"><span>{text[i]}</span></label>'
+            for key, text in f["options"]
+        )
+        return f'<fieldset class="q-field"><legend>{number}{label}</legend><div class="q-choices">{choices}</div></fieldset>'
+    if f["kind"] == "area":
+        box = f'<textarea id="q-{fid}" name="{fid}" rows="3" maxlength="2000"{req}></textarea>'
+    else:
+        auto = {"company": "organization", "name": "name", "role": "organization-title", "phone": "tel"}.get(fid, "off")
+        extra = ' dir="ltr"' if f["kind"] == "tel" else ""
+        box = f'<input id="q-{fid}" name="{fid}" type="{f["kind"]}" maxlength="200" autocomplete="{auto}"{extra}{req}>'
+    return f'<div class="q-field"><label for="q-{fid}">{number}{label}{star}</label>{box}</div>'
+
+
+def form_content(code):
+    q = Q[code]
+    i = LANGS.index(code)
+    blocks = "\n".join(
+        f'          <section class="q-block">\n            <h2>{title[i]}</h2>\n'
+        + "\n".join("            " + control(f, i) for f in fields)
+        + "\n          </section>"
+        for title, fields in SECTIONS
+    )
+    return f"""  <main id="contenu">
+    <section class="tia-hero q-hero" id="top">
+      <div class="wrap q-wrap">
+        <h1>{q["h1"]}</h1>
+        <p class="tia-lead">{q["lead"]}</p>
+      </div>
+    </section>
+
+    <div class="section q-section">
+      <div class="wrap q-wrap">
+        <form id="questionnaire" novalidate-off>
+          <p class="q-hint">{q["required"]}</p>
+{blocks}
+          <div class="q-trap" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+          <p class="q-error" id="q-error" role="alert" hidden>{q["error"]}</p>
+          <button class="btn tia-btn" id="q-send" type="submit">{q["send"]}</button>
+        </form>
+        <div class="q-done" id="q-done" tabindex="-1" hidden>
+          <h2>{q["done_t"]}</h2>
+          <p>{q["done_p"]}</p>
+          <a class="btn tia-btn" href="{TIA_PATHS[code]}">{q["back"]}</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+""".replace(" novalidate-off", "")
+
+
+def render(code, form=False):
     c = C[code]
+    paths = FORM_PATHS if form else TIA_PATHS
     template = build.TEMPLATE
     head = template[: template.index('  <main id="contenu">')]
-    tail = template[template.index('    <section class="section contact" id="contact">') :]
+    if form:
+        tail = template[template.index('  <footer class="footer">') :].replace(
+            '<script src="/main.js"></script>', '<script src="/main.js"></script>\n  <script src="/form.js"></script>'
+        )
+        head = head.replace('href="#contact"', f'href="{TIA_PATHS[code]}#contact"')
+    else:
+        tail = template[template.index('    <section class="section contact" id="contact">') :]
     for anchor in ("poles", "produits", "realisations", "approche", "apropos"):
         head = head.replace(f'href="#{anchor}"', f'href="@@path@@#{anchor}"')
     head = head.replace(
@@ -182,25 +292,26 @@ def render(code):
         '<link rel="stylesheet" href="/styles.css">\n  <link rel="stylesheet" href="/tia.css">',
     ).replace("<body>", '<body class="tia-page">')
 
-    alts = [f'  <link rel="alternate" hreflang="{o}" href="{build.SITE}{TIA_PATHS[o]}">' for o in build.T]
-    alts.append(f'  <link rel="alternate" hreflang="x-default" href="{build.SITE}{TIA_PATHS["fr"]}">')
+    alts = [f'  <link rel="alternate" hreflang="{o}" href="{build.SITE}{paths[o]}">' for o in build.T]
+    alts.append(f'  <link rel="alternate" hreflang="x-default" href="{build.SITE}{paths["fr"]}">')
     langs = "\n".join(
         '          <a href="{p}" hreflang="{o}" lang="{o}"{cur}>{n}</a>'.format(
-            p=TIA_PATHS[o], o=o, n=build.LANG_NAMES[o], cur=' aria-current="true"' if o == code else ""
+            p=paths[o], o=o, n=build.LANG_NAMES[o], cur=' aria-current="true"' if o == code else ""
         )
         for o in build.T
     )
     values = dict(build.T[code])
     values.update(
-        code=code, url=build.SITE + TIA_PATHS[code], path=build.PATHS[code],
-        title=c["title"], desc=c["desc"], og_title=c["title"], og_desc=c["desc"],
+        code=code, url=build.SITE + paths[code], path=build.PATHS[code],
+        title=Q[code]["title"] if form else c["title"], desc=Q[code]["lead"] if form else c["desc"],
+        og_title=Q[code]["title"] if form else c["title"], og_desc=Q[code]["lead"] if form else c["desc"],
         contact_title=c["contact_t"], contact_p=c["contact_p"],
         alternates="\n".join(alts), langs=langs, sprite=build.SPRITE,
         og_alt="\n".join(
             f'  <meta property="og:locale:alternate" content="{build.T[o]["locale"]}">' for o in build.T if o != code
         ),
     )
-    out = head + content(code) + tail
+    out = head + (form_content(code) if form else content(code)) + tail
     for k, v in values.items():
         out = out.replace(f"@@{k}@@", v)
     assert "@@" not in out, "placeholder non remplacé"
@@ -209,7 +320,8 @@ def render(code):
 
 def main(root):
     for code in build.T:
-        folder = os.path.join(root, *TIA_PATHS[code].strip("/").split("/"))
-        os.makedirs(folder, exist_ok=True)
-        with open(os.path.join(folder, "index.html"), "w", encoding="utf-8", newline="\n") as f:
-            f.write(render(code))
+        for paths, form in ((TIA_PATHS, False), (FORM_PATHS, True)):
+            folder = os.path.join(root, *paths[code].strip("/").split("/"))
+            os.makedirs(folder, exist_ok=True)
+            with open(os.path.join(folder, "index.html"), "w", encoding="utf-8", newline="\n") as f:
+                f.write(render(code, form))

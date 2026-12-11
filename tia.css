@@ -55,3 +55,32 @@
   .plans { margin-top: 32px; gap: 14px; }
   .plan-for { min-height: 0; }
 }
+
+/* Questionnaire */
+.q-hero { padding: 132px 0 56px; }
+.q-hero h1 { font-size: clamp(1.9rem, 4vw, 2.9rem); max-width: 22ch; }
+.q-hero .tia-lead { max-width: 62ch; }
+.q-wrap { width: min(760px, 100% - 40px); }
+.q-section { padding: 48px 0 88px; }
+.q-hint { color: #4b5a6b; font-size: .96rem; }
+.q-block { background: #fff; border: 1px solid var(--tia-silver); border-radius: 16px; padding: 28px; margin-top: 20px; }
+.q-block h2 { font-size: 1.35rem; color: var(--tia-deep); padding-bottom: 12px; border-bottom: 1px solid var(--tia-silver); }
+.q-field { margin: 22px 0 0; padding: 0; border: 0; min-width: 0; }
+.q-field label, .q-field legend { display: block; font-weight: 600; line-height: 1.45; padding: 0; margin-bottom: 8px; color: var(--tia-graphite); }
+.q-num { color: var(--tia-ocean); }
+.q-star { color: #b91c1c; }
+.q-field input[type="text"], .q-field input[type="tel"], .q-field textarea { width: 100%; font: inherit; color: var(--tia-graphite); background: #fff; border: 1px solid #94a3b8; border-radius: 8px; padding: 11px 13px; min-height: 46px; }
+.q-field textarea { resize: vertical; }
+.q-field input:focus-visible, .q-field textarea:focus-visible { outline: 3px solid var(--tia-ocean); outline-offset: 1px; }
+[dir="rtl"] .q-field input[type="tel"] { text-align: right; }
+.q-choices { display: flex; flex-wrap: wrap; gap: 10px; }
+.q-field .q-choice { display: inline-flex; align-items: center; gap: 9px; margin: 0; min-height: 44px; padding: 8px 14px; border: 1px solid #94a3b8; border-radius: 8px; font-weight: 500; cursor: pointer; }
+.q-choice:has(input:checked) { border-color: var(--tia-ocean); background: #e6f4f8; }
+.q-choice input { width: 18px; height: 18px; margin: 0; accent-color: var(--tia-ocean); }
+.q-trap { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+#q-send { margin-top: 28px; min-width: 240px; border: 0; font: 600 1.05rem var(--font-body); }
+#q-send:disabled { opacity: .6; cursor: wait; }
+.q-error { margin-top: 24px; padding: 14px 16px; border: 1px solid #b91c1c; border-radius: 8px; color: #991b1b; background: #fef2f2; }
+.q-done { background: #fff; border: 1px solid var(--tia-silver); border-top: 5px solid var(--tia-ocean); border-radius: 16px; padding: 36px 28px; }
+.q-done p { margin: 10px 0 24px; color: #4b5a6b; }
+@media (max-width: 600px) { .q-block { padding: 22px 18px; } #q-send { width: 100%; } }
