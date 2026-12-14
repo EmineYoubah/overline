@@ -42,4 +42,25 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://overline.site/ar/tia/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://overline.site/tia/"/>
   </url>
+  <url>
+    <loc>https://overline.site/motivex/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://overline.site/motivex/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://overline.site/en/motivex/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://overline.site/ar/motivex/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://overline.site/motivex/"/>
+  </url>
+  <url>
+    <loc>https://overline.site/en/motivex/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://overline.site/motivex/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://overline.site/en/motivex/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://overline.site/ar/motivex/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://overline.site/motivex/"/>
+  </url>
+  <url>
+    <loc>https://overline.site/ar/motivex/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://overline.site/motivex/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://overline.site/en/motivex/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://overline.site/ar/motivex/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://overline.site/motivex/"/>
+  </url>
 </urlset>

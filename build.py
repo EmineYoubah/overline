@@ -44,6 +44,7 @@ T = {
         "pr_intro": "Les logiciels que nous proposons.",
         "nav_work": "Réalisations", "wk_title": "Nos réalisations",
         "wk_intro": "Des applications que nous avons déjà conçues pour des métiers concrets.",
+        "mx_more": "Découvrir MotiveX →", "mx_k": "Application Android", "mx_d": "Le tableau de bord intelligent de la voiture : jauges en direct, trajets, codes défaut et rapport de diagnostic par l'IA.",
         "tia_more": "Découvrir TIA →", "tia_k": "The Intelligent Accountant", "tia_d": "Application de comptabilité multi-entreprises, multi-activités, multi-utilisateurs et multi-devises.",
         "da_n": "Diagnostic Auto", "da_k": "Application Windows", "da_d": "Affiche en direct les données de la voiture et les voyants moteur (check engine). La version Pro efface les codes défaut et les analyse avec l'IA.",
         "mw_k": "Transport", "mw_d": "Application de transport avec chauffeur à Nouakchott : le client réserve sa course et voit le prix avant de commander.",
@@ -91,6 +92,7 @@ T = {
         "pr_intro": "The software we offer.",
         "nav_work": "Work", "wk_title": "Previous work",
         "wk_intro": "Applications we have already built for real trades.",
+        "mx_more": "Discover MotiveX →", "mx_k": "Android app", "mx_d": "The smart car dashboard: live gauges, trips, fault codes and an AI diagnostic report.",
         "tia_more": "Discover TIA →", "tia_k": "The Intelligent Accountant", "tia_d": "Multi-company, multi-activity, multi-user and multi-currency accounting application.",
         "da_n": "Car Diagnostics", "da_k": "Windows application", "da_d": "Shows the car's live data and check engine warnings. The Pro version clears fault codes and analyses them with AI.",
         "mw_k": "Transport", "mw_d": "Ride-hailing application in Nouakchott: customers book their ride and see the price before ordering.",
@@ -138,6 +140,7 @@ T = {
         "pr_intro": "البرمجيات التي نقدمها.",
         "nav_work": "أعمالنا", "wk_title": "أعمال سابقة",
         "wk_intro": "تطبيقات سبق أن أنجزناها لمهن واحتياجات ملموسة.",
+        "mx_more": "اكتشف MotiveX ←", "mx_k": "تطبيق أندرويد", "mx_d": "لوحة القيادة الذكية للسيارة: عدّادات مباشرة، ورحلات، ورموز أعطال، وتقرير تشخيص بالذكاء الاصطناعي.",
         "tia_more": "اكتشف TIA ←", "tia_k": "The Intelligent Accountant", "tia_d": "تطبيق محاسبة متعدد الشركات والأنشطة والمستخدمين والعملات.",
         "da_n": "تشخيص السيارات", "da_k": "تطبيق ويندوز", "da_d": "يعرض بيانات السيارة مباشرة وأضواء تحذير المحرك (Check Engine). وتتيح النسخة الاحترافية مسح رموز الأعطال وتحليلها بالذكاء الاصطناعي.",
         "mw_k": "النقل", "mw_d": "تطبيق لنقل الركاب مع سائق في نواكشوط: يحجز الزبون رحلته ويرى السعر قبل الطلب.",
@@ -316,18 +319,25 @@ TEMPLATE = """<!DOCTYPE html>
         <h2 class="section-title">@@pr_title@@</h2>
         <p class="products-intro">@@pr_intro@@</p>
         <ul class="product-grid">
-          <li class="product wide linked">
+          <li class="product narrow linked">
             <img class="product-logo" src="/tia-assets/badge.png" alt="" width="360" height="360">
             <h3><a href="@@path@@tia/"><bdi dir="ltr">TIA</bdi></a></h3>
             <p class="product-kind"><bdi>@@tia_k@@</bdi></p>
             <p>@@tia_d@@</p>
             <span class="product-more" aria-hidden="true">@@tia_more@@</span>
           </li>
-          <li class="product wide">
+          <li class="product narrow">
             <span class="ico" aria-hidden="true"><svg><use href="#i-engine"/></svg></span>
             <h3>@@da_n@@</h3>
             <p class="product-kind"><bdi>@@da_k@@</bdi></p>
             <p>@@da_d@@</p>
+          </li>
+          <li class="product narrow linked">
+            <img class="product-logo" src="/motivex-assets/badge.png" alt="" width="360" height="360">
+            <h3><a href="@@path@@motivex/"><bdi dir="ltr">MotiveX</bdi></a></h3>
+            <p class="product-kind"><bdi>@@mx_k@@</bdi></p>
+            <p>@@mx_d@@</p>
+            <span class="product-more" aria-hidden="true">@@mx_more@@</span>
           </li>
         </ul>
       </div>
@@ -502,13 +512,16 @@ def main():
     import build_tia
 
     build_tia.main(root)
+    import build_motivex
+
+    build_motivex.main(root)
     urls = "\n".join(
         f'  <url>\n    <loc>{SITE}{paths[c]}</loc>\n'
         + "\n".join(
             f'    <xhtml:link rel="alternate" hreflang="{o}" href="{SITE}{paths[o]}"/>' for o in T
         )
         + f'\n    <xhtml:link rel="alternate" hreflang="x-default" href="{SITE}{paths["fr"]}"/>\n  </url>'
-        for paths in (PATHS, build_tia.TIA_PATHS)
+        for paths in (PATHS, build_tia.TIA_PATHS, build_motivex.MX_PATHS)
         for c in T
     )
     with open(os.path.join(root, "sitemap.xml"), "w", encoding="utf-8", newline="\n") as f:
@@ -517,7 +530,7 @@ def main():
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
             'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + urls + "\n</urlset>\n"
         )
-    print("ok : accueil et page TIA (fr, en, ar), sitemap.xml")
+    print("ok : accueil, pages TIA et MotiveX (fr, en, ar), sitemap.xml")
 
 
 if __name__ == "__main__":

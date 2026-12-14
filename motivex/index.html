@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MotiveX, le tableau de bord intelligent de votre voiture | Overline</title>
+  <meta name="description" content="MotiveX : application Android qui affiche en direct les données de la voiture, lit les codes défaut et rédige un rapport de diagnostic par intelligence artificielle.">
+  <link rel="canonical" href="https://overline.site/motivex/">
+  <link rel="alternate" hreflang="fr" href="https://overline.site/motivex/">
+  <link rel="alternate" hreflang="en" href="https://overline.site/en/motivex/">
+  <link rel="alternate" hreflang="ar" href="https://overline.site/ar/motivex/">
+  <link rel="alternate" hreflang="x-default" href="https://overline.site/motivex/">
+  <meta property="og:title" content="MotiveX, le tableau de bord intelligent de votre voiture | Overline">
+  <meta property="og:description" content="MotiveX : application Android qui affiche en direct les données de la voiture, lit les codes défaut et rédige un rapport de diagnostic par intelligence artificielle.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="ar_AR">
+  <meta property="og:site_name" content="Overline">
+  <meta property="og:url" content="https://overline.site/motivex/">
+  <meta property="og:image" content="https://overline.site/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Overline">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0A1F2E">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/logo/icon-96.png" type="image/png" sizes="96x96">
+  <link rel="icon" href="/logo/icon-512.png" type="image/png" sizes="512x512">
+  <link rel="apple-touch-icon" href="/logo/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&family=Exo+2:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/motivex.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Organization","name":"Overline","url":"https://overline.site/","logo":"https://overline.site/logo/icon-512.png","description":"MotiveX : application Android qui affiche en direct les données de la voiture, lit les codes défaut et rédige un rapport de diagnostic par intelligence artificielle.","email":"overline.ofice@gmail.com","telephone":"+22222646424"}
+  </script>
+</head>
+<body class="mx-page">
+  <!-- Icônes (sprite) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-code" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/><line x1="14" y1="4" x2="10" y2="20"/></symbol>
+      <symbol id="i-ai" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3"/><circle cx="12" cy="12" r="2.2"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><polyline points="9 12 11 14 15 10"/></symbol>
+      <symbol id="i-network" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.2"/><circle cx="5" cy="19" r="2.2"/><circle cx="19" cy="19" r="2.2"/><path d="M12 7.2V12m0 0l-5.7 5.2M12 12l5.7 5.2"/></symbol>
+      <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></symbol>
+      <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="3 7 12 13 21 7"/></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v3h16v-3"/></symbol>
+      <symbol id="i-car" viewBox="0 0 24 24"><path d="M3 13l2-5.5A2 2 0 016.900 6h10.2a2 2 0 011.9 1.500L21 13v5h-3v-2H6v2H3z"/><path d="M3 13h18"/></symbol>
+      <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM21 14v.01M14 21h.01M18 21h3v-3"/></symbol>
+      <symbol id="i-milk" viewBox="0 0 24 24"><path d="M9 2h6v3l2 4v11a2 2 0 01-2 2H9a2 2 0 01-2-2V9l2-4z"/><path d="M9 5h6M7 13h10"/></symbol>
+      <symbol id="i-printer" viewBox="0 0 24 24"><path d="M7 8V3h10v5"/><path d="M7 17H4v-7a2 2 0 012-2h12a2 2 0 012 2v7h-3"/><path d="M7 14h10v7H7z"/></symbol>
+      <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M10 3l1.8 5.2L17 10l-5.2 1.8L10 17l-1.8-5.2L3 10l5.2-1.8z"/><path d="M18 15l.8 2.2L21 18l-2.2.8L18 21l-.8-2.2L15 18l2.2-.8z"/></symbol>
+      <symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8v4H8zM8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/></symbol>
+      <symbol id="i-engine" viewBox="0 0 24 24"><path d="M8 5h6M11 5v3M6 8h9l3 3h1v-1h2v8h-2v-1h-1l-2 2H9l-3-3H4v-3H2m2-2v6m2-8v10"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6 7-11a7 7 0 10-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 10c0 3 2 5 5 5l1-1.5-2-1-1 .5c-.8-.4-1.4-1-1.8-1.8l.5-1-1-2z"/></symbol>
+    </defs>
+  </svg>
+
+  <a class="skip" href="#contenu">Aller au contenu</a>
+
+  <header class="header" id="header">
+    <div class="wrap header-in">
+      <a class="brand" href="/" aria-label="Overline, accueil"><img class="brand-icon" src="/logo/mark.png" alt="" width="402" height="332"><img class="brand-name" src="/logo/wordmark.png" alt="" width="900" height="183"></a>
+      <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav class="nav" id="nav" aria-label="Navigation principale">
+        <a href="/#poles">Pôles</a>
+        <a href="/#produits">Produits</a>
+        <a href="/#realisations">Réalisations</a>
+        <a href="/#approche">Approche</a>
+        <a href="/#apropos">À propos</a>
+        <div class="lang" role="group" aria-label="Langue">
+          <a href="/motivex/" hreflang="fr" lang="fr" aria-current="true">FR</a>
+          <a href="/en/motivex/" hreflang="en" lang="en">EN</a>
+          <a href="/ar/motivex/" hreflang="ar" lang="ar">عربي</a>
+        </div>
+        <a href="#contact" class="btn btn-small">Nous contacter</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <section class="mx-hero" id="top">
+      <div class="wrap mx-hero-in">
+        <div>
+          <p class="mx-tag" dir="ltr">Intelligent Automotive Technology</p>
+          <h1>Votre voiture, en direct sur votre téléphone.</h1>
+          <p class="mx-lead">MotiveX transforme un simple adaptateur Bluetooth en tableau de bord numérique : jauges en temps réel, codes défaut expliqués et rapport de diagnostic rédigé par l'intelligence artificielle.</p>
+          <div class="actions">
+            <a class="btn mx-btn" href="#contact">Demander une démonstration</a>
+            <a class="btn btn-line" href="#fonctions">Voir les fonctions</a>
+          </div>
+        </div>
+        <img class="mx-logo" src="/motivex-assets/logo.png" alt="Logo MotiveX" width="900" height="502">
+      </div>
+    </section>
+
+    <section class="section mx-feats" id="fonctions">
+      <div class="wrap">
+        <h2 class="section-title">Tout ce qu'il faut pour comprendre votre voiture</h2>
+        <p class="mx-intro">Une application Android en français et en arabe, pensée pour être lue d'un coup d'œil.</p>
+        <ul class="mx-grid">
+          <li class="mx-card"><span class="ico" aria-hidden="true"><svg><use href="#i-engine"/></svg></span><h3>Jauges en direct</h3><p>Vitesse, régime, charge moteur, papillon, température du liquide et tension de la batterie, sur des cadrans clairs et animés.</p></li>
+          <li class="mx-card"><span class="ico" aria-hidden="true"><svg><use href="#i-car"/></svg></span><h3>Trajets enregistrés</h3><p>Distance, durée, vitesses moyenne et maximale, régime max, consommation estimée, accélérations et freinages brusques, avec la courbe de vitesse.</p></li>
+          <li class="mx-card"><span class="ico" aria-hidden="true"><svg><use href="#i-shield"/></svg></span><h3>Codes défaut</h3><p>État du voyant moteur et lecture des codes. Après réparation, effacement des codes avec une confirmation avant de continuer.</p></li>
+          <li class="mx-card"><span class="ico" aria-hidden="true"><svg><use href="#i-ai"/></svg></span><h3>Rapport par l'IA</h3><p>L'intelligence artificielle explique le code, les causes probables et ce qu'il faut vérifier en premier. Le rapport se partage en PDF.</p></li>
+          <li class="mx-card"><span class="ico" aria-hidden="true"><svg><use href="#i-target"/></svg></span><h3>Identité du véhicule</h3><p>Marque, modèle, numéro de châssis (VIN) et protocole de communication, pour que le diagnostic parte des bonnes informations.</p></li>
+          <li class="mx-card"><span class="ico" aria-hidden="true"><svg><use href="#i-chat"/></svg></span><h3>Français et arabe</h3><p>L'application suit la langue du téléphone, et la langue se change à tout moment, sans quitter l'écran.</p></li>
+        </ul>
+        <p class="mx-soon">Bientôt : les garages et stations à proximité, avec le GPS du téléphone.</p>
+      </div>
+    </section>
+
+    <section class="section mx-how" id="usage">
+      <div class="wrap">
+        <h2 class="section-title">Prête en trois gestes</h2>
+        <ol class="mx-steps">
+          <li class="mx-step"><span class="mx-n" aria-hidden="true">1</span><h3>Branchez</h3><p>Enfichez un adaptateur Bluetooth ELM327 sur la prise OBD2 de la voiture, contact mis.</p></li>
+          <li class="mx-step"><span class="mx-n" aria-hidden="true">2</span><h3>Connectez</h3><p>Ouvrez MotiveX et appuyez sur Connecter. Le mode Simulation permet d'essayer sans voiture.</p></li>
+          <li class="mx-step"><span class="mx-n" aria-hidden="true">3</span><h3>Diagnostiquez</h3><p>Suivez les jauges, enregistrez un trajet, lisez les codes et demandez le rapport.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section mx-why">
+      <div class="wrap">
+        <h2 class="section-title">Pensée pour les voitures de tous les jours</h2>
+        <ul class="mx-why-list">
+          <li><h3>Toutes les marques</h3><p>Compatible avec les voitures OBD2 : environ 2001 en essence, 2004 en diesel.</p></li>
+          <li><h3>Un matériel qui ne coûte presque rien</h3><p>Un adaptateur ELM327 du commerce suffit, sans boîtier propriétaire.</p></li>
+          <li><h3>Un rapport que le client comprend</h3><p>Le mécanicien explique la panne, le particulier sait quoi demander.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="wrap contact-in">
+        <h2 class="section-title">Voyez MotiveX sur votre voiture</h2>
+        <p>Contactez-nous pour une démonstration, pour équiper un garage ou une flotte.</p>
+        <div class="actions">
+          <a class="btn btn-amber" id="mail-link" href="#contact" hidden>Écrire un email</a>
+          <a class="btn btn-line" id="wa-link" href="#contact" hidden>Écrire sur WhatsApp</a>
+        </div>
+        <dl class="coords">
+          <div><span class="ico ico-sm" aria-hidden="true"><svg><use href="#i-mail"/></svg></span><dt>Email</dt><dd><a href="mailto:overline.ofice@gmail.com">overline.ofice@gmail.com</a></dd></div>
+          <div><span class="ico ico-sm" aria-hidden="true"><svg><use href="#i-phone"/></svg></span><dt>Téléphone</dt><dd><a href="tel:+22222646424" dir="ltr">+222 22 64 64 24</a></dd></div>
+          <div><span class="ico ico-sm" aria-hidden="true"><svg><use href="#i-chat"/></svg></span><dt>WhatsApp</dt><dd><a href="https://wa.me/22222646424" target="_blank" rel="noopener" dir="ltr">+222 22 64 64 24</a></dd></div>
+          <div><span class="ico ico-sm" aria-hidden="true"><svg><use href="#i-pin"/></svg></span><dt>Localisation</dt><dd><a href="https://www.google.com/maps/search/?api=1&amp;query=18.144194,-15.934361" target="_blank" rel="noopener" dir="ltr">18°08'39.1"N 15°56'03.7"W</a></dd></div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-in">
+      <span>© <span id="year">2026</span> Overline SA. Tous droits réservés.</span>
+      <a href="#top">Haut de page</a>
+    </div>
+  </footer>
+
+  <script src="/main.js"></script>
+</body>
+</html>

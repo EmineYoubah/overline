@@ -1,0 +1,85 @@
+/* Page produit MotiveX : couleurs de la charte MotiveX (noir, rouge, blanc) */
+.mx-page {
+  --mx-ink: #0b0f17;
+  --mx-deep: #080b12;
+  --mx-card: #141b27;
+  --mx-line: rgba(255, 255, 255, .09);
+  --mx-red: #ff1e3c;
+  --mx-red-btn: #e01030;
+  --mx-txt: #f4f6f9;
+  --mx-muted: #a3adbd;
+  --mx-display: "Exo 2", "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  background: var(--mx-ink);
+  color: var(--mx-txt);
+}
+[dir="rtl"].mx-page, .mx-page [dir="rtl"], html[dir="rtl"] .mx-page { --mx-display: var(--font-display); }
+.mx-page :focus-visible { outline-color: var(--mx-red); }
+.mx-page .header.solid { background: rgba(11, 15, 23, .96); }
+@media (max-width: 1140px) { .mx-page .nav { background: var(--mx-ink); } }
+
+.mx-btn { background: var(--mx-red-btn); color: #fff; }
+.mx-btn:hover { background: var(--mx-red); }
+.mx-page .nav a.btn-small, .mx-page .btn-amber { background: var(--mx-red-btn); color: #fff; }
+.mx-page .nav a.btn-small:hover, .mx-page .btn-amber:hover { background: var(--mx-red); color: #fff; }
+
+.mx-page h1, .mx-page h2, .mx-page h3 { font-family: var(--mx-display); }
+
+/* Hero */
+.mx-hero {
+  padding: 152px 0 96px; color: var(--mx-txt); overflow: hidden;
+  background:
+    radial-gradient(900px 520px at 10% -10%, rgba(255, 30, 60, .2), transparent 60%),
+    radial-gradient(700px 420px at 105% 110%, rgba(255, 30, 60, .1), transparent 60%),
+    var(--mx-ink);
+}
+.mx-hero-in { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 48px 64px; align-items: center; }
+.mx-tag { color: var(--mx-red); font: 700 .86rem var(--mx-display); letter-spacing: .22em; text-transform: uppercase; margin-bottom: 18px; }
+.mx-hero h1 { font-size: clamp(2.2rem, 5vw, 3.8rem); line-height: 1.08; letter-spacing: -.02em; color: #fff; max-width: 14ch; font-weight: 800; }
+[dir="rtl"] .mx-hero h1 { line-height: 1.35; letter-spacing: 0; font-weight: 700; }
+[dir="rtl"] .mx-tag { letter-spacing: .12em; }
+.mx-lead { margin-top: 24px; font-size: 1.2rem; color: var(--mx-muted); max-width: 50ch; }
+.mx-logo { width: 100%; max-width: 520px; height: auto; justify-self: center; filter: drop-shadow(0 20px 50px rgba(255, 30, 60, .25)); }
+
+/* Fonctions */
+.mx-feats { background: var(--mx-deep); }
+.mx-page .section-title { color: #fff; max-width: 22ch; font-weight: 800; }
+.mx-intro { margin-top: 16px; color: var(--mx-muted); font-size: 1.15rem; max-width: 56ch; }
+.mx-grid { list-style: none; margin: 48px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.mx-card { background: var(--mx-card); border: 1px solid var(--mx-line); border-top: 4px solid var(--mx-red); border-radius: 16px; padding: 28px 24px; }
+.mx-page .mx-card .ico { background: rgba(255, 30, 60, .12); color: var(--mx-red); }
+.mx-card h3 { margin-top: 20px; font-size: 1.3rem; color: #fff; }
+.mx-card p { margin-top: 10px; color: var(--mx-muted); font-size: 1rem; line-height: 1.55; }
+.mx-soon { margin-top: 28px; color: var(--mx-muted); font-size: .98rem; padding-inline-start: 14px; border-inline-start: 3px solid var(--mx-red); }
+
+/* Étapes */
+.mx-how { background: var(--mx-ink); border-block: 1px solid var(--mx-line); }
+.mx-steps { list-style: none; margin: 48px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.mx-step { position: relative; padding: 28px 24px; border-radius: 16px; background: var(--mx-card); border: 1px solid var(--mx-line); }
+.mx-n { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; background: var(--mx-red-btn); color: #fff; font: 800 1.25rem var(--mx-display); }
+.mx-step h3 { margin-top: 18px; font-size: 1.35rem; color: #fff; }
+.mx-step p { margin-top: 8px; color: var(--mx-muted); line-height: 1.55; }
+
+/* Pourquoi */
+.mx-why { background: var(--mx-deep); }
+.mx-why-list { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
+.mx-why-list li { padding-inline-start: 18px; border-inline-start: 3px solid var(--mx-red); }
+.mx-why-list h3 { font-size: 1.25rem; color: #fff; }
+.mx-why-list p { margin-top: 8px; color: var(--mx-muted); line-height: 1.55; }
+
+/* Contact aux couleurs MotiveX */
+.mx-page .contact { background: var(--mx-ink); border-top: 1px solid var(--mx-line); }
+
+@media (max-width: 1000px) {
+  .mx-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .mx-hero { padding: 128px 0 72px; }
+  .mx-hero-in { grid-template-columns: 1fr; }
+  .mx-logo { max-width: 360px; justify-self: start; }
+  .mx-steps, .mx-why-list { grid-template-columns: 1fr; }
+  .mx-why-list { gap: 28px; }
+}
+@media (max-width: 600px) {
+  .mx-grid { grid-template-columns: 1fr; margin-top: 32px; gap: 14px; }
+  .mx-steps { margin-top: 32px; gap: 14px; }
+}
