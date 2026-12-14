@@ -2,28 +2,27 @@
 (() => {
   const PHONE = "22224646422";
   const WHATSAPP = ["22227707210", "22233044055"];
-  const show = (n) => "+" + n.slice(0, 3) + " " + n.slice(3).replace(/(\d{2})(?=\d)/g, "$1 ");
 
   const TEXT = {
     fr: {
       open: "Discuter avec l'assistant Overline", close: "Fermer", title: "Assistant Overline", sub: "Posez-nous vos questions",
       hello: "Bonjour, je suis l'assistant d'Overline. Développement, IA, cybersécurité, réseaux, TIA, MotiveX : comment puis-je vous aider ?",
       placeholder: "Écrivez votre question", send: "Envoyer", thinking: "L'assistant écrit…",
-      error: "Je ne peux pas répondre pour le moment. Contactez-nous directement :", call: "Appeler", wa: "WhatsApp",
+      error: "Je ne peux pas répondre pour le moment. Contactez-nous directement : téléphone +222 24 64 64 22, ou WhatsApp +222 27 70 72 10 / +222 33 04 40 55.",
       ideas: ["Quels sont vos services ?", "Parlez-moi de TIA", "Parlez-moi de MotiveX"],
     },
     en: {
       open: "Chat with the Overline assistant", close: "Close", title: "Overline assistant", sub: "Ask us anything",
       hello: "Hello, I'm the Overline assistant. Software, AI, cybersecurity, networks, TIA, MotiveX: how can I help?",
       placeholder: "Type your question", send: "Send", thinking: "The assistant is typing…",
-      error: "I can't answer right now. Please contact us directly:", call: "Call", wa: "WhatsApp",
+      error: "I can't answer right now. Please contact us directly: phone +222 24 64 64 22, or WhatsApp +222 27 70 72 10 / +222 33 04 40 55.",
       ideas: ["What are your services?", "Tell me about TIA", "Tell me about MotiveX"],
     },
     ar: {
       open: "تحدّث مع مساعد Overline", close: "إغلاق", title: "مساعد Overline", sub: "اطرحوا أسئلتكم",
       hello: "مرحبًا، أنا مساعد Overline. البرمجيات والذكاء الاصطناعي والأمن السيبراني والشبكات وTIA وMotiveX: كيف أساعدكم؟",
       placeholder: "اكتبوا سؤالكم", send: "إرسال", thinking: "المساعد يكتب…",
-      error: "لا أستطيع الرد الآن. تواصلوا معنا مباشرة:", call: "اتصال", wa: "واتساب",
+      error: "لا أستطيع الرد الآن. تواصلوا معنا مباشرة: الهاتف +222 24 64 64 22، أو واتساب +222 27 70 72 10 / +222 33 04 40 55.",
       ideas: ["ما هي خدماتكم؟", "حدّثوني عن TIA", "حدّثوني عن MotiveX"],
     },
   };
@@ -54,19 +53,11 @@
   const closeBtn = el("button", { class: "chat-close", type: "button", "aria-label": t.close });
   closeBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
 
-  const local = (n) => n.slice(3).replace(/(\d{2})(?=\d)/g, "$1 ");
-  const contact = (href, label, n, extra = {}) =>
-    el("a", { href, dir: "ltr", "aria-label": label + " " + show(n), ...extra }, el("small", { text: label }), el("span", { text: local(n) }));
-  const contacts = el("div", { class: "chat-contacts" },
-    contact("tel:+" + PHONE, t.call, PHONE),
-    ...WHATSAPP.map((n) => contact("https://wa.me/" + n, t.wa, n, { target: "_blank", rel: "noopener" })),
-  );
-
   const panel = el("section", { class: "chat-panel", id: "chat-panel", role: "dialog", "aria-label": t.title, hidden: "" },
     el("header", { class: "chat-head" },
       el("div", {}, el("strong", { text: t.title }), el("span", { text: t.sub })),
       closeBtn),
-    log, contacts, form);
+    log, form);
 
   const root = el("div", { class: "chat-root" }, panel, toggle);
   document.body.append(root);
