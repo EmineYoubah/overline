@@ -85,8 +85,7 @@
 }
 
 /* Assistant aux couleurs MotiveX */
-.mx-page .chat-toggle { background: var(--mx-red-btn); color: #fff; }
-.mx-page .chat-toggle:hover { background: var(--mx-red); }
+.mx-page .chat-toggle { --chat-accent: var(--mx-red-btn); --chat-ring: rgba(224, 16, 48, .6); color: #fff; }
 .mx-page .chat-head { background: var(--mx-ink); }
 .mx-page .chat-ideas button { border-color: var(--mx-red-btn); color: var(--mx-red-btn); }
 .mx-page .chat-ideas button:hover { background: var(--mx-red-btn); color: #fff; }

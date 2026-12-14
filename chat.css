@@ -1,8 +1,22 @@
 /* Assistant Overline */
 .chat-root { position: fixed; inset-block-end: 20px; inset-inline-end: 20px; z-index: 40; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; font-family: var(--font-body); }
 [dir="rtl"] .chat-root { align-items: flex-start; }
-.chat-toggle { width: 60px; height: 60px; border-radius: 50%; border: 0; cursor: pointer; background: var(--amber); color: var(--ink); display: grid; place-items: center; box-shadow: 0 8px 24px rgba(0,0,0,.35); transition: transform .2s, background .2s; }
-.chat-toggle:hover { background: #ffb840; transform: translateY(-2px); }
+.chat-toggle { --chat-accent: var(--amber); --chat-ring: rgba(245, 165, 36, .6); position: relative; width: 60px; height: 60px; border-radius: 50%; border: 0; cursor: pointer; background: var(--chat-accent); color: var(--ink); display: grid; place-items: center; box-shadow: 0 8px 24px rgba(0,0,0,.35); transition: transform .2s, filter .2s; animation: chat-bob 4s ease-in-out infinite, chat-ring 2.2s ease-out infinite; }
+.chat-toggle:hover { filter: brightness(1.1); animation-play-state: paused; transform: scale(1.06); }
+/* Onde qui part du bouton : « je suis là » */
+.chat-toggle svg { animation: chat-wave 4s ease-in-out infinite; transform-origin: 50% 70%; }
+/* Pastille « en ligne » */
+.chat-dot { position: absolute; inset-block-start: 2px; inset-inline-end: 2px; width: 15px; height: 15px; border-radius: 50%; background: #22c55e; border: 2.5px solid #fff; animation: chat-dot 1.8s ease-in-out infinite; }
+@keyframes chat-ring { 0% { box-shadow: 0 8px 24px rgba(0,0,0,.35), 0 0 0 0 var(--chat-ring); } 75%, 100% { box-shadow: 0 8px 24px rgba(0,0,0,.35), 0 0 0 26px rgba(0,0,0,0); } }
+@keyframes chat-bob { 0%, 70%, 100% { transform: translateY(0); } 76% { transform: translateY(-9px); } 82% { transform: translateY(0); } 88% { transform: translateY(-5px); } 94% { transform: translateY(0); } }
+@keyframes chat-wave { 0%, 70%, 100% { transform: rotate(0); } 74% { transform: rotate(-14deg); } 80% { transform: rotate(12deg); } 86% { transform: rotate(-8deg); } 92% { transform: rotate(0); } }
+@keyframes chat-dot { 0%, 100% { box-shadow: 0 0 0 0 rgba(34,197,94,.6); } 50% { box-shadow: 0 0 0 6px rgba(34,197,94,0); } }
+
+/* Bulle d'appel qui apparaît à côté du bouton */
+.chat-hint { position: relative; max-width: 240px; padding: 12px 16px; background: #fff; color: var(--ink); font: 600 .98rem/1.4 var(--font-body); border: 0; border-radius: 14px; border-end-end-radius: 4px; box-shadow: 0 8px 24px rgba(0,0,0,.28); cursor: pointer; text-align: start; opacity: 0; transform: translateY(8px) scale(.96); pointer-events: none; transition: opacity .35s, transform .35s; }
+[dir="rtl"] .chat-hint { border-end-end-radius: 14px; border-end-start-radius: 4px; }
+.chat-hint.show { opacity: 1; transform: none; pointer-events: auto; }
+.chat-root.open .chat-hint { display: none; }
 .chat-toggle svg, .chat-close svg, .chat-send svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 
 .chat-panel { width: min(380px, calc(100vw - 32px)); height: min(560px, calc(100vh - 120px)); display: flex; flex-direction: column; background: #fff; color: var(--ink); border-radius: 18px; overflow: hidden; box-shadow: 0 18px 50px rgba(0,0,0,.35); border: 1px solid var(--line); }
@@ -38,5 +52,9 @@
   .chat-root { inset-block-end: 12px; inset-inline-end: 12px; }
   .chat-panel { width: calc(100vw - 24px); height: min(78vh, 600px); }
 }
-@media (prefers-reduced-motion: reduce) { .chat-toggle { transition: none; } .chat-toggle:hover { transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .chat-toggle, .chat-toggle svg, .chat-dot, .chat-hint { animation: none; transition: none; }
+  .chat-toggle { box-shadow: 0 8px 24px rgba(0,0,0,.35), 0 0 0 8px var(--chat-ring); }
+  .chat-toggle:hover { transform: none; }
+}
 @media print { .chat-root { display: none; } }

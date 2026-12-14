@@ -5,21 +5,21 @@
 
   const TEXT = {
     fr: {
-      open: "Discuter avec l'assistant Overline", close: "Fermer", title: "Assistant Overline", sub: "Posez-nous vos questions",
+      open: "Discuter avec l'assistant Overline", hint: "Je suis là, je peux vous aider !", close: "Fermer", title: "Assistant Overline", sub: "Posez-nous vos questions",
       hello: "Bonjour, je suis l'assistant d'Overline. Développement, IA, cybersécurité, réseaux, TIA, MotiveX : comment puis-je vous aider ?",
       placeholder: "Écrivez votre question", send: "Envoyer", thinking: "L'assistant écrit…",
       error: "Je ne peux pas répondre pour le moment. Contactez-nous directement : téléphone +222 24 64 64 22, ou WhatsApp +222 27 70 72 10 / +222 33 04 40 55.",
       ideas: ["Quels sont vos services ?", "Parlez-moi de TIA", "Parlez-moi de MotiveX"],
     },
     en: {
-      open: "Chat with the Overline assistant", close: "Close", title: "Overline assistant", sub: "Ask us anything",
+      open: "Chat with the Overline assistant", hint: "I'm here, I can help!", close: "Close", title: "Overline assistant", sub: "Ask us anything",
       hello: "Hello, I'm the Overline assistant. Software, AI, cybersecurity, networks, TIA, MotiveX: how can I help?",
       placeholder: "Type your question", send: "Send", thinking: "The assistant is typing…",
       error: "I can't answer right now. Please contact us directly: phone +222 24 64 64 22, or WhatsApp +222 27 70 72 10 / +222 33 04 40 55.",
       ideas: ["What are your services?", "Tell me about TIA", "Tell me about MotiveX"],
     },
     ar: {
-      open: "تحدّث مع مساعد Overline", close: "إغلاق", title: "مساعد Overline", sub: "اطرحوا أسئلتكم",
+      open: "تحدّث مع مساعد Overline", hint: "أنا هنا، يمكنني مساعدتك!", close: "إغلاق", title: "مساعد Overline", sub: "اطرحوا أسئلتكم",
       hello: "مرحبًا، أنا مساعد Overline. البرمجيات والذكاء الاصطناعي والأمن السيبراني والشبكات وTIA وMotiveX: كيف أساعدكم؟",
       placeholder: "اكتبوا سؤالكم", send: "إرسال", thinking: "المساعد يكتب…",
       error: "لا أستطيع الرد الآن. تواصلوا معنا مباشرة: الهاتف +222 24 64 64 22، أو واتساب +222 27 70 72 10 / +222 33 04 40 55.",
@@ -43,7 +43,7 @@
   // --- construction ---------------------------------------------------------
   const toggle = el("button", { class: "chat-toggle", type: "button", "aria-label": t.open, "aria-expanded": "false", "aria-controls": "chat-panel" });
   toggle.innerHTML =
-    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.5-4.6A8 8 0 1 1 21 12Z"/><path d="M8.5 11h7M8.5 14h4"/></svg>';
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.5-4.6A8 8 0 1 1 21 12Z"/><path d="M8.5 11h7M8.5 14h4"/></svg><span class="chat-dot"></span>';
 
   const log = el("div", { class: "chat-log", role: "log", "aria-live": "polite" });
   const input = el("input", { class: "chat-input", type: "text", maxlength: "1000", placeholder: t.placeholder, "aria-label": t.placeholder, autocomplete: "off", enterkeyhint: "send" });
@@ -59,7 +59,8 @@
       closeBtn),
     log, form);
 
-  const root = el("div", { class: "chat-root" }, panel, toggle);
+  const hint = el("button", { class: "chat-hint", type: "button", tabindex: "-1", "aria-hidden": "true", text: t.hint });
+  const root = el("div", { class: "chat-root" }, panel, hint, toggle);
   document.body.append(root);
 
   // --- messages -------------------------------------------------------------
@@ -159,9 +160,20 @@
     panel.hidden = !open;
     root.classList.toggle("open", open);
     toggle.setAttribute("aria-expanded", String(open));
+    hint.classList.remove("show");
     if (open) { input.focus(); log.scrollTop = log.scrollHeight; }
   };
   toggle.addEventListener("click", () => setOpen(panel.hidden));
+  hint.addEventListener("click", () => setOpen(true));
+
+  // La bulle d'appel réapparaît régulièrement tant que la discussion n'est pas ouverte.
+  const pulse = () => {
+    if (!panel.hidden) return;
+    hint.classList.add("show");
+    setTimeout(() => hint.classList.remove("show"), 8000);
+  };
+  setTimeout(pulse, 3000);
+  setInterval(pulse, 40000);
   closeBtn.addEventListener("click", () => { setOpen(false); toggle.focus(); });
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && !panel.hidden) { setOpen(false); toggle.focus(); }
