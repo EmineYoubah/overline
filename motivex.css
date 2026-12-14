@@ -83,3 +83,12 @@
   .mx-grid { grid-template-columns: 1fr; margin-top: 32px; gap: 14px; }
   .mx-steps { margin-top: 32px; gap: 14px; }
 }
+
+/* Assistant aux couleurs MotiveX */
+.mx-page .chat-toggle { background: var(--mx-red-btn); color: #fff; }
+.mx-page .chat-toggle:hover { background: var(--mx-red); }
+.mx-page .chat-head { background: var(--mx-ink); }
+.mx-page .chat-ideas button { border-color: var(--mx-red-btn); color: var(--mx-red-btn); }
+.mx-page .chat-ideas button:hover { background: var(--mx-red-btn); color: #fff; }
+.mx-page .chat-input:focus-visible { outline-color: var(--mx-red); }
+.mx-page .chat-send { background: var(--mx-ink); }

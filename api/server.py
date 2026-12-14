@@ -1,6 +1,7 @@
 """Enregistre les réponses du questionnaire TIA et les affiche sur une page protégée.
 
   POST /api/questionnaire     enregistre une réponse
+  POST /api/chat              assistant Overline (relais vers Groq, clé dans /data/groq.json)
   GET  /admin/                liste des réponses (mot de passe)
   GET  /admin/export.csv      toutes les réponses pour Excel (mot de passe)
 
@@ -23,6 +24,7 @@ import threading
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
+import chat
 from questions import FIELDS, SECTIONS
 
 DATA = os.environ.get("DATA_DIR", "/data")
@@ -204,7 +206,32 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(data)
 
+    def client_ip(self):
+        # derrière le proxy, la dernière adresse de X-Forwarded-For est celle ajoutée par lui
+        forwarded = self.headers.get("X-Forwarded-For", "").split(",")[-1].strip()
+        return forwarded or self.client_address[0]
+
+    def do_chat(self):
+        try:
+            size = int(self.headers.get("Content-Length", ""))
+        except ValueError:
+            return self.reply(411, "taille manquante")
+        if not 0 < size <= MAX_BODY:
+            return self.reply(413, "trop grand")
+        if "application/json" not in self.headers.get("Content-Type", ""):
+            return self.reply(415, "format refusé")
+        try:
+            data = json.loads(self.rfile.read(size))
+            if not isinstance(data, dict):
+                raise ValueError
+        except ValueError:
+            return self.reply(400, "demande invalide")
+        status, body = chat.answer(data, self.client_ip())
+        self.reply(status, json.dumps(body, ensure_ascii=False), "application/json; charset=utf-8")
+
     def do_POST(self):
+        if self.path == "/api/chat":
+            return self.do_chat()
         if self.path != "/api/questionnaire":
             return self.reply(404, "introuvable")
         try:

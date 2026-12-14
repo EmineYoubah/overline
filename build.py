@@ -211,6 +211,7 @@ TEMPLATE = """<!DOCTYPE html>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600@@font@@&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/chat.css">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Organization","name":"Overline","url":"https://overline.site/","logo":"https://overline.site/logo/icon-512.png","description":"@@desc@@","email":"overline.ofice@gmail.com","telephone":"+22222646424"}
   </script>
@@ -319,20 +320,14 @@ TEMPLATE = """<!DOCTYPE html>
         <h2 class="section-title">@@pr_title@@</h2>
         <p class="products-intro">@@pr_intro@@</p>
         <ul class="product-grid">
-          <li class="product narrow linked">
+          <li class="product wide linked">
             <img class="product-logo" src="/tia-assets/badge.png" alt="" width="360" height="360">
             <h3><a href="@@path@@tia/"><bdi dir="ltr">TIA</bdi></a></h3>
             <p class="product-kind"><bdi>@@tia_k@@</bdi></p>
             <p>@@tia_d@@</p>
             <span class="product-more" aria-hidden="true">@@tia_more@@</span>
           </li>
-          <li class="product narrow">
-            <span class="ico" aria-hidden="true"><svg><use href="#i-engine"/></svg></span>
-            <h3>@@da_n@@</h3>
-            <p class="product-kind"><bdi>@@da_k@@</bdi></p>
-            <p>@@da_d@@</p>
-          </li>
-          <li class="product narrow linked">
+          <li class="product wide linked">
             <img class="product-logo" src="/motivex-assets/badge.png" alt="" width="360" height="360">
             <h3><a href="@@path@@motivex/"><bdi dir="ltr">MotiveX</bdi></a></h3>
             <p class="product-kind"><bdi>@@mx_k@@</bdi></p>
@@ -453,7 +448,7 @@ TEMPLATE = """<!DOCTYPE html>
         <dl class="coords">
           <div><span class="ico ico-sm" aria-hidden="true"><svg><use href="#i-mail"/></svg></span><dt>@@c_mail@@</dt><dd><a href="mailto:overline.ofice@gmail.com">overline.ofice@gmail.com</a></dd></div>
           <div><span class="ico ico-sm" aria-hidden="true"><svg><use href="#i-phone"/></svg></span><dt>@@c_phone@@</dt><dd><a href="tel:+22222646424" dir="ltr">+222 22 64 64 24</a></dd></div>
-          <div><span class="ico ico-sm" aria-hidden="true"><svg><use href="#i-chat"/></svg></span><dt>@@c_wa@@</dt><dd><a href="https://wa.me/22222646424" target="_blank" rel="noopener" dir="ltr">+222 22 64 64 24</a></dd></div>
+          <div><span class="ico ico-sm" aria-hidden="true"><svg><use href="#i-chat"/></svg></span><dt>@@c_wa@@</dt><dd><a href="https://wa.me/22227707210" target="_blank" rel="noopener" dir="ltr">+222 27 70 72 10</a></dd></div>
           <div><span class="ico ico-sm" aria-hidden="true"><svg><use href="#i-pin"/></svg></span><dt>@@c_loc@@</dt><dd><a href="https://www.google.com/maps/search/?api=1&amp;query=18.144194,-15.934361" target="_blank" rel="noopener" dir="ltr">18°08'39.1"N 15°56'03.7"W</a></dd></div>
         </dl>
       </div>
@@ -468,6 +463,7 @@ TEMPLATE = """<!DOCTYPE html>
   </footer>
 
   <script src="/main.js"></script>
+  <script src="/chat.js" defer></script>
 </body>
 </html>
 """
