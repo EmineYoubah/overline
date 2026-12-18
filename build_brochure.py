@@ -176,7 +176,7 @@ def page(code):
     <div class="grid">
       <div class="item">{ico('mail')}<div><small>{t['c_mail']}</small><b>overline.ofice@gmail.com</b></div></div>
       <div class="item">{ico('phone')}<div><small>{t['c_phone']}</small><b>+222 24 64 64 22</b></div></div>
-      <div class="item">{ico('chat')}<div><small>{t['c_wa']}</small><b>+222 27 70 72 10</b></div></div>
+      <div class="item">{ico('chat')}<div><small>{t['c_wa']}</small><b>+222 37 19 39 39</b></div></div>
       <div class="item">{ico('pin')}<div><small>{t['c_loc']}</small><b>18°08'39.1"N 15°56'03.7"W</b></div></div>
     </div>
     <div class="url">overline.site</div>
@@ -189,7 +189,7 @@ def page(code):
 
 PRODUCTS = [
     ("i-calc", "TIA", "tia"),
-    ("i-engine", None, "da"),  # nom traduit : clé da_n
+    ("i-phone", "MotiveX", "mx"),
 ]
 WORK = [
     ("i-car", "Mechwar", "mw"),

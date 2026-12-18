@@ -1,28 +1,28 @@
 // Assistant Overline : bulle de discussion en bas de page. Les messages passent par /api/chat (relais vers Groq).
 (() => {
   const PHONE = "22224646422";
-  const WHATSAPP = ["22227707210", "22233044055"];
+  const WHATSAPP = ["22237193939", "22233044055"];
 
   const TEXT = {
     fr: {
       open: "Discuter avec l'assistant Overline", hint: "Je suis là, je peux vous aider !", close: "Fermer", title: "Assistant Overline", sub: "Posez-nous vos questions",
       hello: "Bonjour, je suis l'assistant d'Overline. Développement, IA, cybersécurité, réseaux, TIA, MotiveX : comment puis-je vous aider ?",
       placeholder: "Écrivez votre question", send: "Envoyer", thinking: "L'assistant écrit…",
-      error: "Je ne peux pas répondre pour le moment. Contactez-nous directement : téléphone +222 24 64 64 22, ou WhatsApp +222 27 70 72 10 / +222 33 04 40 55.",
+      error: "Je ne peux pas répondre pour le moment. Contactez-nous directement : téléphone +222 24 64 64 22, ou WhatsApp +222 37 19 39 39 / +222 33 04 40 55.",
       ideas: ["Quels sont vos services ?", "Parlez-moi de TIA", "Parlez-moi de MotiveX"],
     },
     en: {
       open: "Chat with the Overline assistant", hint: "I'm here, I can help!", close: "Close", title: "Overline assistant", sub: "Ask us anything",
       hello: "Hello, I'm the Overline assistant. Software, AI, cybersecurity, networks, TIA, MotiveX: how can I help?",
       placeholder: "Type your question", send: "Send", thinking: "The assistant is typing…",
-      error: "I can't answer right now. Please contact us directly: phone +222 24 64 64 22, or WhatsApp +222 27 70 72 10 / +222 33 04 40 55.",
+      error: "I can't answer right now. Please contact us directly: phone +222 24 64 64 22, or WhatsApp +222 37 19 39 39 / +222 33 04 40 55.",
       ideas: ["What are your services?", "Tell me about TIA", "Tell me about MotiveX"],
     },
     ar: {
       open: "تحدّث مع مساعد Overline", hint: "أنا هنا، يمكنني مساعدتك!", close: "إغلاق", title: "مساعد Overline", sub: "اطرحوا أسئلتكم",
       hello: "مرحبًا، أنا مساعد Overline. البرمجيات والذكاء الاصطناعي والأمن السيبراني والشبكات وTIA وMotiveX: كيف أساعدكم؟",
       placeholder: "اكتبوا سؤالكم", send: "إرسال", thinking: "المساعد يكتب…",
-      error: "لا أستطيع الرد الآن. تواصلوا معنا مباشرة: الهاتف +222 24 64 64 22، أو واتساب +222 27 70 72 10 / +222 33 04 40 55.",
+      error: "لا أستطيع الرد الآن. تواصلوا معنا مباشرة: الهاتف +222 24 64 64 22، أو واتساب +222 37 19 39 39 / +222 33 04 40 55.",
       ideas: ["ما هي خدماتكم؟", "حدّثوني عن TIA", "حدّثوني عن MotiveX"],
     },
   };

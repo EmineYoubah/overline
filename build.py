@@ -448,7 +448,7 @@ TEMPLATE = """<!DOCTYPE html>
         <dl class="coords">
           <div><span class="ico ico-sm" aria-hidden="true"><svg><use href="#i-mail"/></svg></span><dt>@@c_mail@@</dt><dd><a href="mailto:overline.ofice@gmail.com">overline.ofice@gmail.com</a></dd></div>
           <div><span class="ico ico-sm" aria-hidden="true"><svg><use href="#i-phone"/></svg></span><dt>@@c_phone@@</dt><dd><a href="tel:+22224646422" dir="ltr">+222 24 64 64 22</a></dd></div>
-          <div><span class="ico ico-sm" aria-hidden="true"><svg><use href="#i-chat"/></svg></span><dt>@@c_wa@@</dt><dd><a href="https://wa.me/22227707210" target="_blank" rel="noopener" dir="ltr">+222 27 70 72 10</a></dd></div>
+          <div><span class="ico ico-sm" aria-hidden="true"><svg><use href="#i-chat"/></svg></span><dt>@@c_wa@@</dt><dd><a href="https://wa.me/22237193939" target="_blank" rel="noopener" dir="ltr">+222 37 19 39 39</a></dd></div>
           <div><span class="ico ico-sm" aria-hidden="true"><svg><use href="#i-pin"/></svg></span><dt>@@c_loc@@</dt><dd><a href="https://www.google.com/maps/search/?api=1&amp;query=18.144194,-15.934361" target="_blank" rel="noopener" dir="ltr">18°08'39.1"N 15°56'03.7"W</a></dd></div>
         </dl>
       </div>
